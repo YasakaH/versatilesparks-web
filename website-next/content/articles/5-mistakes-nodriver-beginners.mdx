@@ -1,15 +1,10 @@
 ---
-id: "5-mistakes-nodriver-beginners"
-title: "5 Mistakes New nodriver Users Make (and How to Avoid Them)"
-description: "You migrated to nodriver for the low-level CDP control. But that flexibility comes with its own production gotchas — here are the five I see most often and how to fix each one."
-published: true
-date: 2026-07-29
+title: 5 Mistakes New nodriver Users Make (and How to Avoid Them)
+description: You migrated to nodriver for the low-level CDP control. But that flexibility comes with its own production gotchas — here are the five I see most often and how to fix each one.
 tags: [nodriver, python, webscraping, cdp]
-concepts: [anti-detection, profiles]
-canonical_url: https://versatilesparks.qzz.io/blog/5-mistakes-nodriver-beginners
-cover_image:
-series:
-slug: 5-mistakes-nodriver-beginners
+date: 2026-07-29
+canonical_url: https://versatilesparks.pages.dev/blog/5-mistakes-nodriver-beginners
+cover_image: 
 ---
 
 *This article is adapted from the Python Browser Automation Cookbook.*
@@ -219,12 +214,6 @@ The difference is every step handles a real-world failure mode instead of assumi
 | Single IP | Proxy rotation | IP-based throttling and bans |
 | Shared profiles | Isolated directories | Profile corruption and crashes |
 | No retry logic | Exponential backoff | Silent failures at scale |
-
-**Code examples:**
-
-* [Retry with backoff](https://github.com/YasakaH/nodriver-production-patterns/blob/main/patterns/retry-with-backoff.md) — retries that don't hammer the target
-* [Browser profile management](https://github.com/YasakaH/nodriver-production-patterns/blob/main/patterns/browser-profile-management.md) — shared-profile corruption, fixed
-* [Session health checks](https://github.com/YasakaH/nodriver-production-patterns/blob/main/patterns/session-health-check.md) — sleep-until-it-works, replaced
 
 **If you're building automations that need to survive for days — not minutes — the cookbook goes much deeper.**
 

@@ -2,7 +2,37 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Bookmark } from "lucide-react";
+import { Bookmark, ExternalLink } from "lucide-react";
+
+const GUMROAD_STORE: Record<string, string> = {
+    cookbook: "https://haniniverse74.gumroad.com/l/python-browser-automation-cookbook",
+    playbook: "https://haniniverse74.gumroad.com/l/browser-automation-playbook",
+};
+
+function productUrl(bookId: string, fallback: string): string {
+    return GUMROAD_STORE[bookId] || fallback;
+}
+
+function gumroadUrlWithRef(baseUrl: string, ref: string) {
+    const trimmed = ref.trim();
+    if (!trimmed) return baseUrl;
+    try {
+        const url = new URL(baseUrl);
+        url.searchParams.set("ref", trimmed);
+        return url.toString();
+    } catch {
+        const sep = baseUrl.includes("?") ? "&" : "?";
+        return `${baseUrl}${sep}ref=${encodeURIComponent(trimmed)}`;
+    }
+}
+
+function incomingRef(): string | null {
+    if (typeof window === "undefined") return null;
+    const value = new URLSearchParams(window.location.search).get("ref") || "";
+    const trimmed = value.trim();
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,80}$/.test(trimmed)) return null;
+    return trimmed;
+}
 
 import ConsoleShell from "./ConsoleShell";
 import ContentBody from "./ContentBody";
@@ -15,11 +45,14 @@ interface BookPageClientProps {
 export default function BookPageClient({ bookId }: BookPageClientProps) {
     const router = useRouter();
     const [bookmarks, setBookmarks] = useState<string[]>([]);
+    const [refSlug, setRefSlug] = useState("");
 
     useEffect(() => {
         const savedBookmarks = localStorage.getItem("vs-bookmarks");
         if (savedBookmarks) setBookmarks(JSON.parse(savedBookmarks));
-    }, []);
+        const fromQuery = incomingRef();
+        setRefSlug(fromQuery || `site-${bookId}`);
+    }, [bookId]);
 
     const handleSelectConcept = (id: string) => {
         const conceptObj = db.concepts.find((c) => c.id === id);
@@ -68,6 +101,20 @@ export default function BookPageClient({ bookId }: BookPageClientProps) {
 
                 {book.summary && (
                     <p className="text-lg text-[#f2f2f2] leading-relaxed max-w-3xl font-sans font-light">{book.summary}</p>
+                )}
+
+                {book.gumroad_url && (
+                    <div className="flex justify-end">
+                        <a
+                            href={gumroadUrlWithRef(productUrl(bookId, book.gumroad_url), refSlug || `site-${bookId}`)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="py-3 px-8 text-sm rounded bg-[#f5f2eb] text-[#090909] font-bold hover:bg-[#e8e4db] transition-all flex items-center gap-2"
+                        >
+                            <span>Acquire Handbook</span>
+                            <ExternalLink className="w-4 h-4" />
+                        </a>
+                    </div>
                 )}
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

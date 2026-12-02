@@ -1,0 +1,136 @@
+---
+id: "nodriver-vs-playwright"
+title: "nodriver vs Playwright in 2026: Which Holds Up on Sites You Don't Own"
+description: "The same scraper in both, what each was built for, the detection difference we measured on Chrome 156, and the licence question to check first."
+published: true
+date: 2026-11-27
+tags: [nodriver, python, playwright, webscraping]
+concepts: [cdp, anti-detection, network-interception]
+canonical_url: https://versatilesparks.pages.dev/blog/nodriver-vs-playwright
+cover_image:
+slug: nodriver-vs-playwright
+---
+
+```python
+await page.evaluate("navigator.webdriver")   # Playwright: True
+await tab.evaluate("navigator.webdriver")    # nodriver:   False
+```
+
+Same Chrome 156, same check, two different answers. That one line explains most of the difference between these two libraries.
+
+**Playwright** is Microsoft's cross-browser framework, built for **testing web apps you own**. **nodriver** drives Chrome directly through the Chrome DevTools Protocol, built to **behave like a normal Chrome browser on sites you don't control**. If you're choosing between them for a project, the right answer follows from that split, not from which one is "better".
+
+The code and measurements here were run in November 2026 with Playwright 1.65 and nodriver 0.50, both driving Google Chrome 156.
+
+## The same task in both
+
+Here's a small scraper that reads the first quotes from [quotes.toscrape.com](https://quotes.toscrape.com), a practice site.
+
+**Playwright (async API):**
+
+```python
+import asyncio
+
+from playwright.async_api import async_playwright
+
+
+async def main():
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=False)
+        page = await browser.new_page()
+        await page.goto("https://quotes.toscrape.com/")
+
+        for quote in await page.locator("div.quote").all():
+            text = await quote.locator("span.text").inner_text()
+            author = await quote.locator("small.author").inner_text()
+            print(text, "|", author)
+
+        await browser.close()
+
+
+asyncio.run(main())
+```
+
+**nodriver:**
+
+```python
+import nodriver as uc
+
+
+async def main():
+    browser = await uc.start()
+    tab = await browser.get("https://quotes.toscrape.com/")
+    await tab  # let the page load
+
+    for quote in await tab.select_all("div.quote"):
+        text = await quote.query_selector("span.text")
+        author = await quote.query_selector("small.author")
+        print(text.text, "|", author.text)
+
+    browser.stop()
+
+
+if __name__ == "__main__":
+    uc.loop().run_until_complete(main())
+```
+
+They read almost the same. The differences show up once a project leaves the happy path.
+
+## At a glance
+
+| | Playwright | nodriver |
+|---|---|---|
+| Maintained by | Microsoft, large team | One main author (also wrote undetected-chromedriver) |
+| Browsers | Chromium, Firefox, WebKit | Chrome and Chromium-based browsers |
+| Languages | Python, JavaScript/TypeScript, Java, .NET | Python only |
+| API style | Sync and async | Async only |
+| Browser install | Downloads its own browser builds (`playwright install`), or uses installed Chrome via `channel="chrome"` | Uses the Chrome already on your machine |
+| Waiting | Auto-waiting locators and web-first assertions | `select()` / `find()` retry until found; page-load waits are more manual |
+| Test tooling | pytest plugin, codegen recorder, trace viewer, screenshots and video | None built in |
+| Network control | `page.route()` for mocking and blocking requests | Raw CDP (`nodriver.cdp.fetch`, `nodriver.cdp.network`) |
+| Default automation signals | `navigator.webdriver` is `true` | `navigator.webdriver` is `false` |
+| Docs and community | Extensive docs, large community | Thin docs, smaller community |
+| License | Apache 2.0 | AGPL-3.0 |
+
+## Where Playwright is the better pick
+
+**Testing your own app.** This is Playwright's home ground: auto-waiting locators, `expect()` assertions that retry, the pytest plugin, parallel workers, the trace viewer that lets you step through a failed run, and `playwright codegen` to record a script by clicking around. nodriver has none of this, and it isn't trying to.
+
+**Cross-browser coverage.** If you need to check that something works in Firefox and in Safari's engine (WebKit), Playwright is the only one of the two that can do it.
+
+**Documentation and stability.** Playwright's API is large, well documented and stable across releases. nodriver is marked as alpha on PyPI, its docs are short, and small behaviour changes between versions do happen. One example: `tab.select()` raised `asyncio.TimeoutError` on timeout in older releases and returns `None` in current ones.
+
+**Language choice and licensing.** Teams using TypeScript, Java or .NET can share one tool, and Apache 2.0 is straightforward for commercial use. nodriver is AGPL-3.0, which has obligations if you modify it and offer it to users over a network. Read the licence (or ask whoever handles licensing at your company) before building a product on it.
+
+## Where nodriver is the better pick
+
+**Looking like a normal browser.** That's the `navigator.webdriver` result at the top. It's the most basic flag sites use to spot automation. Playwright sets it because it's a testing tool and is meant to be honest about that. nodriver skips the WebDriver layer entirely and launches Chrome without the usual automation switches, so it doesn't.
+
+That one flag isn't the whole story. Both tools in headless mode reported a user agent containing `HeadlessChrome/156.0.0.0`, which a site can spot as quickly. Sites also look at IP reputation, behaviour and browser fingerprints. On sites that actively screen out automation, nodriver starts from a much less conspicuous baseline, and that's where the rest of your work begins.
+
+**Using your real Chrome and profile.** nodriver drives the Chrome you already have and can reuse a profile folder (`uc.start(user_data_dir="./profile")`), so cookies, extensions and history carry over between runs. Playwright can do persistent contexts too (`launch_persistent_context`), but nodriver's defaults lean that way.
+
+**Direct CDP access.** Everything in the Chrome DevTools Protocol is available as typed Python under `nodriver.cdp`. If Chrome can do it, you can call it, without waiting for a wrapper.
+
+**Fewer moving parts.** No driver binary, no separate browser download. `pip install nodriver` and it runs.
+
+## The decision
+
+- **Testing your own web app, CI pipelines, cross-browser checks:** Playwright, by a wide margin.
+- **Automating or collecting data from third-party sites that screen out bots:** nodriver is usually the better starting point.
+- **Internal tools and dashboards you control:** either works. Pick Playwright if your team values docs and stability, nodriver if you're already invested in it.
+- **Commercial product built on the library:** check the AGPL implications of nodriver first.
+
+Some teams run both: Playwright for the test suite and nodriver for the data-collection jobs that need to look like a regular browser.
+
+## A note on responsible use
+
+Neither library changes what you're allowed to do. Check a site's terms and robots.txt, prefer an official API when one exists, keep request rates modest, and don't collect personal data you have no right to.
+
+## Related concepts
+
+- [Chrome DevTools Protocol](https://versatilesparks.pages.dev/concepts/cdp): what nodriver talks to under the hood
+- [Anti-detection](https://versatilesparks.pages.dev/concepts/anti-detection): the signals beyond `navigator.webdriver`
+- [Network interception](https://versatilesparks.pages.dev/concepts/network-interception): the CDP side of `page.route()`
+
+**Go deeper:** [Python Browser Automation Cookbook](https://versatilesparks.pages.dev/books/cookbook?ref=nodriver-vs-playwright) covers the Chrome DevTools Protocol with 9 production-ready recipes.

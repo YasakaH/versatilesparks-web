@@ -84,8 +84,11 @@ function loadDir(cat) {
     const filePath = path.join(catDir, file);
     const fileContent = fs.readFileSync(filePath, 'utf-8');
     const { metadata, body } = parseFrontmatter(fileContent);
-    const slug = metadata.slug || (cat === 'books' ? file.replace(/\.mdx$/, '') : metadata.id);
-    return { ...metadata, slug, body, _file: file };
+    const slug = metadata.slug || metadata.id || file.replace(/\.mdx$/, '');
+    const id = metadata.id || slug;
+    const item = { ...metadata, id, slug, body, _file: file };
+    if (cat === 'articles' && !item.concepts) item.concepts = [];
+    return item;
   });
 }
 

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import db from "../db/knowledge-base.json";
 
-const SITE_URL = "https://versatilesparks.qzz.io";
+const SITE_URL = "https://versatilesparks.pages.dev";
 
 // Required for `output: export` static builds.
 export const dynamic = "force-static";
@@ -30,11 +30,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.7,
     }));
 
+    const articleEntries = (db.articles || []).map((a) => ({
+        url: `${SITE_URL}/blog/${a.slug || a.id}`,
+        lastModified: a.date ? new Date(a.date) : now,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+    }));
+
+    const problemEntries = (db.problems || []).map((p) => ({
+        url: `${SITE_URL}/problems/${p.slug || p.id}`,
+        lastModified: now,
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+    }));
+
     return [
         { url: SITE_URL, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
         ...bookEntries,
         ...conceptEntries,
         ...recipeEntries,
+        ...articleEntries,
+        { url: `${SITE_URL}/problems`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.6 },
+        ...problemEntries,
         // Static legal / info pages (managed by scripts/generate_legal_pages.py)
         { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
         { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },

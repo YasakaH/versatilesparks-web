@@ -1,0 +1,213 @@
+---
+id: "nodriver-getting-blocked"
+title: "Why Your nodriver Scraper Gets Blocked (And How to Fix It)"
+description: "How to tell a real block from a bug, the seven causes in the order they matter (headless, speed, fresh profiles, IP) and tested backoff code."
+published: true
+date: 2026-11-27
+tags: [nodriver, python, webscraping, anti-detection]
+concepts: [anti-detection, profiles, proxies]
+canonical_url: https://versatilesparks.pages.dev/blog/nodriver-getting-blocked
+cover_image:
+slug: nodriver-getting-blocked
+---
+
+"Just a moment..." and then nothing. Or a clean HTTP 429. Or, worse, a page that loads fine with half the data missing.
+
+nodriver already avoids the most obvious automation signal. It doesn't use WebDriver, and in testing with Chrome 156, `navigator.webdriver` came back `false`. So when a nodriver script still gets blocked, the cause is almost always somewhere else: how the browser is launched, how fast it moves, where its traffic comes from, or how it reacts to the first warning sign.
+
+This article covers how to tell that you're actually blocked, the common causes in rough order of how often they matter, and tested code for detecting blocks and backing off. The examples use nodriver 0.50 and Chrome 156 (November 2026).
+
+**First, a ground rule.** These techniques are for automating sites you're allowed to automate. Read the site's terms and robots.txt, use an official API where one exists, and keep your load on the site low. Being blocked is often the site telling you to slow down, and it's worth listening.
+
+## Step 0: Make sure it really is a block
+
+"Blocked" shows up in several ways, and they don't all look like an error:
+
+- An HTTP **403** (forbidden), **429** (too many requests) or **503** response
+- A challenge page: "Just a moment...", "Verify you are human", a checkbox or a puzzle
+- A normal-looking page with **missing data**, because the site served bots a stripped version
+- Being redirected to the homepage or a login page over and over
+
+Before changing anything, capture what the browser actually saw. This helper records the HTTP status of each page and checks the text for common block messages:
+
+```python
+import nodriver as uc
+from nodriver import cdp
+
+BLOCK_MARKERS = (
+    "access denied",
+    "verify you are human",
+    "unusual traffic",
+    "are you a robot",
+    "just a moment",
+)
+
+
+async def track_status(tab):
+    """Remember the HTTP status of the last page the tab loaded."""
+    state = {"status": None}
+
+    async def on_response(event: cdp.network.ResponseReceived):
+        if event.type_ == cdp.network.ResourceType.DOCUMENT:
+            state["status"] = event.response.status
+
+    tab.add_handler(cdp.network.ResponseReceived, on_response)
+    await tab.send(cdp.network.enable())  # the handler only fires once this is on
+    return state
+
+
+async def looks_blocked(tab, status):
+    if status in (403, 429, 503):
+        return True
+    text = await tab.evaluate(
+        "document.body ? document.body.innerText.slice(0, 2000) : ''"
+    ) or ""
+    title = await tab.evaluate("document.title") or ""
+    page = (text + " " + title).lower()
+    return any(marker in page for marker in BLOCK_MARKERS)
+```
+
+Use `await tab.save_screenshot("blocked.png")` whenever `looks_blocked()` is true. A screenshot of the challenge page tells you more than any log line.
+
+## 1. You're running headless
+
+This is the most common cause, and it's easy to miss. Here's the user agent headless Chrome 156 reported in testing:
+
+```
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36
+```
+
+The word `HeadlessChrome` is right there, and many sites check for it. nodriver runs headed by default for this reason.
+
+**Fix:** run headed:
+
+```python
+browser = await uc.start(headless=False)  # the default
+```
+
+On a Linux server without a screen, run the headed browser inside a virtual display such as Xvfb (`xvfb-run python scraper.py`). Overriding only the user agent string while staying headless is a weaker fix: other signals, such as the client-hint headers Chrome sends, can then disagree with the user agent, and that mismatch is itself a signal.
+
+## 2. You're too fast
+
+People don't load 40 pages a minute, and they don't do it at perfectly regular intervals. Rate limits are the simplest defence a site has, and they're often what produces a 429.
+
+**Fix:** add randomised pauses and keep concurrency low.
+
+```python
+import random
+
+
+async def polite_pause(tab, low=2.0, high=6.0):
+    await tab.sleep(random.uniform(low, high))
+```
+
+Call it between page loads. If you run several browsers in parallel, start with one or two per site and increase only if everything stays healthy.
+
+## 3. Every run starts with a brand-new browser
+
+By default, `uc.start()` creates a fresh temporary profile and deletes it afterwards. A browser with no cookies, no history and no cache that goes straight to a deep link looks quite different from a returning visitor.
+
+**Fix:** keep a persistent profile, and log in once instead of every run.
+
+```python
+browser = await uc.start(user_data_dir="./profiles/site-a")
+```
+
+Cookies, local storage and cache now survive between runs. Use one profile folder per account, and don't share a profile between scripts running at the same time.
+
+## 4. Your IP address has a bad reputation
+
+Many sites score the IP address before they look at anything else. Addresses from cloud providers and data centres (AWS, GCP, cheap VPS hosts) are flagged far more often than home internet connections, and a free proxy list is usually worse than no proxy at all.
+
+**How to tell:** the same script works from your home connection but fails from a server, or fails immediately on the very first request.
+
+**Fix:** run from a better network, or route traffic through a reputable proxy. Residential and ISP proxies cost more but are scored like ordinary users. Proxies in nodriver, including ones that need a username and password, get their own write-up in this series.
+
+## 5. You navigate like a script
+
+Jumping straight to `/product/12345?page=7` with no referrer, clicking nothing, and never scrolling is an unusual pattern. It isn't always a problem, but on stricter sites it adds up.
+
+**Fix:** where it's cheap to do, start from the homepage or a category page and follow links. Let pages finish loading (`wait_for_load()` below) before acting, and use nodriver's element methods (`click()`, `send_keys()`), which produce real input events, instead of setting values with JavaScript.
+
+## 6. A challenge checkbox appears
+
+Some bot-protection systems show a checkbox ("Verify you are human") before letting a browser through. Current nodriver releases include `tab.verify_cf()`, which looks for that checkbox on screen and clicks it. It needs OpenCV (`pip install opencv-python`), and the bundled template image is for the English version of the widget:
+
+```python
+await tab.verify_cf()
+```
+
+It helps when the checkbox is the only obstacle. It won't help if the site has already decided your IP or behaviour is suspicious, so treat a repeated challenge as a sign to fix causes 1 to 4, not as something to click through faster.
+
+## 7. You keep hammering after the first warning
+
+The worst response to a block is to retry immediately in a loop. That escalates a temporary rate limit into a longer ban.
+
+**Fix:** back off exponentially and stop after a few tries. This puts the pieces together:
+
+```python
+import asyncio
+import random
+
+
+async def wait_for_load(tab, timeout=15):
+    """Wait until the current page has finished loading."""
+    await tab
+    for _ in range(int(timeout / 0.25)):
+        try:
+            if await tab.evaluate("document.readyState") == "complete":
+                return
+        except Exception:
+            pass  # the page was mid-navigation, try again
+        await tab.sleep(0.25)
+    raise TimeoutError(f"page did not finish loading: {tab.target.url}")
+
+
+async def get_with_backoff(browser, url, state, max_tries=4):
+    delay = 30  # seconds
+    for attempt in range(1, max_tries + 1):
+        tab = await browser.get(url)
+        await wait_for_load(tab)
+        await tab.sleep(1)
+        if not await looks_blocked(tab, state["status"]):
+            return tab
+        print(f"attempt {attempt}: looks blocked (HTTP {state['status']}), waiting {delay}s")
+        await tab.save_screenshot(f"blocked-{attempt}.png")
+        await asyncio.sleep(delay + random.uniform(0, delay / 2))
+        delay *= 2
+    raise RuntimeError(f"still blocked after {max_tries} tries: {url}")
+
+
+async def main():
+    browser = await uc.start(user_data_dir="./profiles/site-a")
+    state = await track_status(browser.main_tab)
+
+    tab = await get_with_backoff(browser, "https://quotes.toscrape.com/", state)
+    print("loaded:", await tab.evaluate("document.title"))
+
+    browser.stop()
+
+
+if __name__ == "__main__":
+    uc.loop().run_until_complete(main())
+```
+
+In testing, this returned the page normally on a healthy site, and against a URL that always returns HTTP 429 it waited, retried, saved a screenshot of each attempt and then gave up with a clear error. That's the behaviour you want: slow down, keep evidence, and stop instead of making things worse.
+
+## Checklist
+
+1. Confirm it's a block: status code, screenshot, page text.
+2. Run headed (Xvfb on servers), not headless.
+3. Add random pauses, keep concurrency low.
+4. Use a persistent profile and reuse logins.
+5. Check your IP: try from a home connection, use a reputable proxy if needed.
+6. Navigate by following links, let pages load, use real clicks and typing.
+7. Back off exponentially, and stop after a few tries.
+
+## Related concepts
+
+- [Anti-detection](https://versatilesparks.pages.dev/concepts/anti-detection): what bot checks look at, beyond the user agent
+- [Browser profiles](https://versatilesparks.pages.dev/concepts/profiles): persistent profiles per account without collisions
+- [Proxies and IP rotation](https://versatilesparks.pages.dev/concepts/proxies): when the IP really is the problem
+
+**Go deeper:** [Browser Automation Playbook](https://versatilesparks.pages.dev/books/playbook?ref=nodriver-getting-blocked) covers anti-detection with 7 production-ready recipes.

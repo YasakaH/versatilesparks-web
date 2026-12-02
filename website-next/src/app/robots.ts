@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://versatilesparks.qzz.io";
+const SITE_URL = "https://versatilesparks.pages.dev";
 
 // Required for `output: export` static builds.
 export const dynamic = "force-static";

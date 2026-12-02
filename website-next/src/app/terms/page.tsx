@@ -49,7 +49,7 @@ export default function Page() {
 
             <h2 className="text-lg font-bold text-[#f5f2eb] font-mono">The website</h2>
             <p>
-                The interactive knowledge system on versatilesparks.qzz.io is provided
+                The interactive knowledge system on versatilesparks.pages.dev is provided
                 as a free reference. It is licensed under{" "}
                 <a href="https://creativecommons.org/licenses/by-nc/4.0/" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>
                 : you may share and adapt the concept and recipe text for

@@ -1,0 +1,140 @@
+---
+title: Fresh vs Persistent Browser Profiles: When to Use Which
+description: Persistent profiles save logins; fresh profiles stay reproducible. Here's a decision framework for choosing the right strategy — plus the three rules that keep shared profiles from breaking.
+tags: [nodriver, python, browser-automation, profiles]
+date: 2026-07-29
+canonical_url: https://versatilesparks.pages.dev/concepts/profiles
+cover_image: 
+---
+
+*This article is adapted from the Python Browser Automation Cookbook.*
+
+A fresh profile asks for login on every run. A persistent profile quietly corrupts three months in. Most profile failures come from picking the wrong strategy for the job — or from sharing one profile where isolation was required.
+
+Here's how to choose, and the three rules that keep whichever you pick from breaking.
+
+---
+
+## What a Profile Actually Contains
+
+A profile is a directory, and the browser treats it as a living database:
+
+```text
+chrome-profile/
+├── Cookies          # SQLite — session + persistent cookies
+├── Local Storage    # leveldb — site data that survives restarts
+├── IndexedDB        # structured site storage
+├── Login Data       # saved credentials (SQLite)
+├── Preferences      # JSON — settings, flags, default behaviors
+├── Cache/           # cached responses and assets
+├── Extensions/      # installed extensions
+└── Session/         # tabs, history, restore state
+```
+
+Two facts follow from this. First, profiles are **state containers, not automation memory** — they hold cookies and storage, never your script's variables or logic. Second, a profile directory is a **locked, shared resource**: Chrome opens these files and locks the directory on launch, which is the root of the most common profile failure.
+
+---
+
+## Fresh vs Persistent — The Tradeoffs
+
+| Factor | Fresh Profile | Persistent Profile |
+|--------|---------------|--------------------|
+| Authentication | Required every run | Once, then reused |
+| Reproducibility | High — no leftover state | Depends on profile age |
+| Startup speed | Slower (re-auth + cold cache) | Faster after warm-up |
+| Risk surface | Minimal | Corrupts, locks, expires |
+| Failure blast radius | None (disposable) | One job can poison others if shared |
+
+The decision table from the cookbook settles most cases:
+
+| Situation | Profile Strategy |
+|-----------|-----------------|
+| One personal account | Persistent profile |
+| Multiple accounts | Separate profiles — never one shared |
+| Short extraction | Temporary (fresh) profile |
+| Production worker | Dedicated profile |
+| CI testing | Fresh profile each run |
+
+If your automation is a recurring workflow against a stable account, persistence pays for itself: you authenticate once and the session survives restarts. If your job is a one-shot extraction, a fresh profile is cheaper, safer, and instantly reproducible.
+
+---
+
+## Why Shared Profiles Break
+
+**The mistake:** Two workers launch with the same `user_data_dir` and you expect them to share politely.
+
+**The reality:** Chrome uses a filesystem lock — a small file named `SingletonLock` holding the PID of the running browser — to guarantee exclusive access. The second process doesn't queue. It fails:
+
+```text
+error: User data directory is already in use
+       Specify a unique user data directory or relaunch Chrome
+       with a custom user data directory
+```
+
+The cookbook's three rules of safe profile sharing:
+
+1. **One writer per profile.** Two processes on the same directory means "Profile locked" errors, corrupted cookies, and random auth failures.
+2. **Never share across environments.** A profile created by Chrome 130 on Windows may not be fully compatible with Chrome 128 on Linux. Version drift corrupts state silently.
+3. **Treat profiles as disposable infrastructure.** A corrupted profile should be deletable without losing anything irreplaceable. If a profile dies, the automation should recover — never treat the profile as the source of truth for data.
+
+---
+
+## The Fix: Per-Worker Directories + Session Validation
+
+```python
+from pathlib import Path
+
+def profile_dir_for(task) -> Path:
+    # One persistent profile per account, one fresh profile per task
+    if task.strategy == "persistent":
+        d = Path(f"./profiles/account-{task.account_id}")
+    else:
+        d = Path(f"./profiles/task-{task.id}")
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+```
+
+And because persistence means "survives restarts" — not "survives forever" — validate the session before committing to the job:
+
+```python
+async def session_is_valid(browser, check_url: str) -> bool:
+    page = await browser.get(check_url)
+    return page.url != LOGIN_URL      # redirected → session is dead
+
+if not await session_is_valid(browser, CHECK_URL):
+    raise RuntimeError("session expired — re-authenticate before scraping")
+```
+
+Two structural mistakes to avoid:
+
+- **Confusing `user_data_dir` with a profile path.** `user_data_dir` is the *parent* directory that contains profile folders (`Default/`, `Profile 1/`). Pointing at the wrong level produces the "missing session" failures that look like a code bug.
+- **Using the same IP or profile across too many targets.** Isolation is an infrastructure decision, not an afterthought — cross-domain pattern detection is real.
+
+---
+
+## The Production Picture
+
+| Strategy | When | Failure mode if misused |
+|----------|------|------------------------|
+| Fresh | Short jobs, CI, parallel workers | Re-auth on every run (slow, not broken) |
+| Persistent | Recurring workflow, stable account | Dead session, locked dir, corrupted state |
+| Shared (never) | — | One crash poisons the whole queue |
+
+Profiles aren't mysterious — they're directories with lock files and SQLite databases. Pick fresh for reproducibility, persistent for convenience, and never share. Every profile failure mode follows directly from violating one of those three choices.
+
+---
+
+**Go deeper:** The [Python Browser Automation Cookbook](https://gum.co/python-browser-automation-cookbook?ref=fresh-vs-persistent-profiles) covers complete profile lifecycle management — creation, authentication, validation, retirement, and recovery:
+
+* 30+ production recipes, including profile isolation and lock handling
+* Re-authentication logic for expired sessions
+* Graceful shutdown and corruption recovery patterns
+* Docker-ready templates for multi-worker profile setups
+
+Every recipe is written for nodriver and tested in the same conditions this article describes.
+
+👉 [Python Browser Automation Cookbook](https://gum.co/python-browser-automation-cookbook?ref=fresh-vs-persistent-profiles)
+
+---
+
+*Questions or corrections? Drop a comment below. I reply to every one.*

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import db from "../../../db/knowledge-base.json";
 import ProblemPageClient from "../../../components/ProblemPageClient";
 
-const SITE_URL = "https://versatilesparks.qzz.io";
+const SITE_URL = "https://versatilesparks.pages.dev";
 
 interface PageProps {
     params: Promise<{ slug: string }>;

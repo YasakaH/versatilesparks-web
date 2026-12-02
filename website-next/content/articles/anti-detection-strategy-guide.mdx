@@ -1,0 +1,151 @@
+---
+title: Anti-Detection Strategy: What Works, What Doesn't
+description: Anti-bot detection is a systems problem, not a configuration toggle. A strategy guide: which layers you control, which you never change, and how to respond to challenges with evidence instead of evasion.
+tags: [nodriver, python, browser-automation, anti-detection, advanced]
+date: 2026-07-29
+canonical_url: https://versatilesparks.pages.dev/concepts/anti-detection
+cover_image: 
+---
+
+*This article is adapted from the Python Browser Automation Cookbook.*
+
+Randomized delays. Rotating user agents. Residential proxies. If your automation was blocked, the usual advice is "add more of all three." Usually it doesn't work — because the detection was never on the layer you were changing.
+
+Anti-bot detection is a systems problem, not a configuration toggle. Here's the strategy that actually works: know your layer, configure for consistency not invisibility, and respond to challenges with evidence instead of evasion.
+
+---
+
+## The Detection Surface
+
+Anti-bot systems combine signals across four surfaces:
+
+```text
+Your Automation
+    │
+    ├── Browser signals (user agent, webgl, fonts, screen)
+    ├── Network signals (IP, TLS handshake, timing, request ordering)
+    ├── Behavioral signals (scroll speed, mouse movement, click timing)
+    └── Application signals (API call frequency, data access patterns)
+```
+
+Modifying one signal while leaving the others unchanged does not reduce detectability — it can *increase* it by creating an inconsistent profile. A browser that claims to be a fresh install but sends requests in machine-perfect cadence from a flagged IP is more suspicious than either signal alone.
+
+---
+
+## Principle 1 — Know Your Layer
+
+The detection matrix answers the practical question: *"I was detected. What do I change?"*
+
+| Layer | Can You Control It? | Should You Change It? |
+|-------|---------------------|----------------------|
+| Network (IP, TLS, timing) | Partially (proxy, rotation) | Yes, within rate limits |
+| Browser (UA, WebGL, `navigator.webdriver`) | Yes (browser config) | Yes, minor adjustments |
+| Behavior (scroll, mouse, clicks) | Partially (natural delays) | Rarely — behavior is functional |
+| Timing (frequency, time-of-day) | Yes (rate limiting, scheduling) | Yes — off-peak hours |
+| Volume (requests per IP/account/session) | Yes (reduce scope, distribute) | Yes — distribute |
+| Account (login history, access patterns) | No (server-side) | Never — the account is the identity |
+| History (prior blocks, flags) | No (server-side) | Never — the past cannot be changed |
+
+The two "Never" rows are the most important. If detection is at the account level — a user flag, a login-history anomaly — no amount of IP rotation or browser configuration will help. The correct move is to stop, preserve evidence, and re-evaluate the approach.
+
+---
+
+## Principle 2 — Consistency Over Invisibility
+
+The production goal is not "hide everything." It is: make your automation environment **predictable**.
+
+The single most detectable browser signal is `navigator.webdriver === true`; nodriver disables it by default. Beyond that, the strategy is modest adjustments, not disguise:
+
+| Signal | Impact | Action |
+|--------|--------|--------|
+| `navigator.webdriver` | High | Disable if detectable (default in nodriver) |
+| User agent | Medium | Use real Chrome UA matching the version |
+| Screen resolution | Low | Keep a production-appropriate size |
+| Font list | Low | Install standard fonts |
+| WebGL fingerprint | Low | Leave default |
+| Request timing | High | Randomize delays naturally — jitter that follows a human distribution |
+
+Before changing any environment signal, ask why. "I need consistency" is engineering. "I need to defeat a website" is a losing mindset — detection systems adapt faster than toggles do.
+
+---
+
+## What Doesn't Work
+
+- **Deception through randomization.** Adding random delays, rotating user agents, and cycling proxies without understanding the detection layer makes automation *unpredictably detectable*, not undetectable.
+- **CAPTCHA bypass.** Violates terms of service, wastes engineering time, risks account suspension. A CAPTCHA means human intervention — period.
+- **Ignoring rate limits.** Retrying faster after a block leads to a permanent IP ban.
+- **Over-blocking resources.** Blocking all images and fonts creates an abnormal request pattern and flags the browser as non-human.
+- **Changing what you can't control.** Chasing account-level or history-level signals is wasted effort by definition.
+
+---
+
+## Principle 3 — Detect, Respond, Preserve Evidence
+
+Challenges come in types, and each needs its own response:
+
+| Challenge | Correct response |
+|-----------|------------------|
+| CAPTCHA | Pause for manual intervention |
+| Rate-limit block | Cooldown, then slow down |
+| IP block | Infrastructure change (proxy rotation) |
+| Layer-specific 403 | Log as distinct failure class, collect evidence |
+
+Every production automation should be wrapped in a resilient contract — capture evidence on failure, classify the failure, decide whether to recover or escalate, and always close the browser:
+
+```python
+from common.browser import launch_browser, close_browser
+from common.logging import logger
+from common.recovery import RecoveryManager, FailureType
+
+
+async def resilient_run(url: str):
+    mgr = RecoveryManager()
+    browser = await launch_browser()
+    try:
+        page = await browser.get(url)
+        data = await extract(page)
+        validated = validate(data)
+        store(validated)
+        logger.info("Run complete", extra={"records": len(validated)})
+    except Exception as e:
+        logger.error("Run failed", extra={"error": str(e), "url": url})
+        decision = await mgr.recover(FailureType.UNKNOWN)
+        if decision == "stop":
+            raise
+    finally:
+        await close_browser(browser)
+```
+
+When a challenge is detected, capture a screenshot and the page HTML before doing anything else. Evidence is what lets you diagnose whether the block was browser-level, network-level, or account-level — and therefore what the actual fix is.
+
+---
+
+## The Tradeoffs
+
+| Decision | Benefit | Cost |
+|----------|---------|------|
+| Minimal stealth config | Simple, maintainable | May trigger basic detection |
+| Full stealth config | Reduces browser-level signals | Cat-and-mouse with updates |
+| Detect-and-stop challenges | Safe, observable | No data when blocked |
+| Attempt bypass | May get data through | Unethical, unreliable, fragile |
+| Single IP | Simple infrastructure | Single point of block |
+| Proxy rotation | Survives IP blocks | Cost, complexity |
+
+The strategy question is where you want to sit on each tradeoff — not how to eliminate risk entirely. Detection cannot be defeated; it can only be managed professionally.
+
+---
+
+**Go deeper:** The [Python Browser Automation Cookbook](https://gum.co/python-browser-automation-cookbook?ref=anti-detection-strategy-guide) covers the full stealth and resilience playbook with ready-to-run recipes:
+
+* 30+ production recipes, including stealth configuration and recovery patterns
+* Challenge detection and evidence-collection logic
+* Rate limiting, off-peak scheduling, and IP isolation patterns
+* Explanations of *why* each pattern works — not just the code
+
+Every recipe is written for nodriver and tested in the conditions this article describes.
+
+👉 [Python Browser Automation Cookbook](https://gum.co/python-browser-automation-cookbook?ref=anti-detection-strategy-guide)
+
+---
+
+*Questions or corrections? Drop a comment below. I reply to every one.*

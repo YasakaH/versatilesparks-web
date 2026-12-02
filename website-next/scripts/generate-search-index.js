@@ -5,7 +5,7 @@ const dbPath = path.join(__dirname, '../src/db/knowledge-base.json');
 const outDir = path.join(__dirname, '../public');
 const outPath = path.join(outDir, 'search-index.json');
 
-const SITE_URL = 'https://versatilesparks.qzz.io';
+const SITE_URL = 'https://versatilesparks.pages.dev';
 const SUMMARY_MAX = 180;
 
 function truncate(s) {

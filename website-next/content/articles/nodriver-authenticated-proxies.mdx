@@ -1,0 +1,208 @@
+---
+id: "nodriver-authenticated-proxies"
+title: "Authenticated Proxies in nodriver Without Leaking Your Real IP"
+description: "Why user:pass in --proxy-server fails silently, per-context proxies with create_context, rotation that doesn't trip fraud checks, and how to confirm the exit IP."
+published: true
+date: 2026-11-27
+tags: [nodriver, python, proxies, webscraping]
+concepts: [proxies, profiles, fingerprints]
+canonical_url: https://versatilesparks.pages.dev/blog/nodriver-authenticated-proxies
+cover_image:
+slug: nodriver-authenticated-proxies
+---
+
+`--proxy-server=http://user:pass@host:port`
+
+That flag looks right, and for most paid proxies it fails without telling you. Chrome ignores credentials in `--proxy-server` and shows a login prompt your script never answers. Proxies are one of the first things people reach for when a scraper starts getting blocked, and this is one of the first places nodriver users get stuck.
+
+This article covers the three setups you'll use in practice: a plain proxy for the whole browser, an authenticated proxy per browser context, and rotating through a list. It also covers how to confirm the proxy is working and that your real IP isn't leaking. Everything below was tested with nodriver 0.50 and Chrome 156 in November 2026, against local test proxies with and without authentication.
+
+## Which kind of proxy?
+
+| Type | What it is | Good for | Watch out for |
+|---|---|---|---|
+| Datacenter | IPs from hosting companies | Cheap, fast, sites with light protection | Flagged quickly by stricter sites |
+| Residential | IPs from home internet connections | Sites that score IP reputation | Costs more, often billed per GB |
+| ISP / static residential | Residential-looking IPs hosted in data centres | Long sessions and logins that need a stable IP | Mid-range price |
+| Mobile | IPs from mobile carriers | The strictest sites | Most expensive |
+
+Avoid free proxy lists. They're slow, unreliable, often already blocked, and you have no idea who is reading your traffic.
+
+## 1. One proxy for the whole browser (no password)
+
+If your proxy doesn't need credentials, or it authorises you by IP whitelist, pass it to Chrome as a launch argument:
+
+```python
+import nodriver as uc
+
+
+async def main():
+    browser = await uc.start(
+        browser_args=["--proxy-server=http://203.0.113.10:8080"]
+    )
+    tab = await browser.get("https://api.ipify.org/?format=json")
+    await tab
+    body = await tab.select("body")
+    print(body.text)  # {"ip":"<the proxy's IP>"}
+    browser.stop()
+
+
+if __name__ == "__main__":
+    uc.loop().run_until_complete(main())
+```
+
+`socks5://host:port` works the same way for SOCKS proxies. Every tab in this browser now uses that proxy.
+
+## 2. Proxies with a username and password
+
+This is where most people get stuck. `--proxy-server=http://user:pass@host:port` doesn't work, because Chrome ignores credentials in that flag and then shows a login prompt your script never answers.
+
+nodriver handles it with **browser contexts**. `browser.create_context()` opens an isolated context (its own cookies and storage, like an incognito window) with its own proxy, and it accepts credentials in the URL. Behind the scenes nodriver runs a small local forwarder that handles the authentication for you.
+
+```python
+import nodriver as uc
+
+PROXY = "http://username:password@proxy.example.com:8000"
+
+
+async def main():
+    browser = await uc.start()
+    tab = await browser.create_context(
+        "https://api.ipify.org/?format=json",
+        proxy_server=PROXY,
+    )
+    await tab.sleep(2)
+    body = await tab.select("body")
+    print(body.text)
+    browser.stop()
+
+
+if __name__ == "__main__":
+    uc.loop().run_until_complete(main())
+```
+
+According to nodriver's own docstring, the formats are:
+
+- HTTP/HTTPS with auth: `http://USERNAME:PASSWORD@SERVER:PORT`
+- SOCKS5 with auth: `socks://USERNAME:PASSWORD@SERVER:PORT`
+
+`create_context()` opens a new window by default (`new_window=True`). Each context is isolated, so a login in one context isn't visible in another.
+
+Keep credentials out of your code. Read them from environment variables:
+
+```python
+import os
+
+PROXY = (
+    f"http://{os.environ['PROXY_USER']}:{os.environ['PROXY_PASS']}"
+    f"@{os.environ['PROXY_HOST']}"
+)
+```
+
+## 3. Check that the proxy is really being used
+
+Never assume. A misconfigured proxy usually fails *open*: the page loads fine, from your own IP. Check the exit IP at the start of every run:
+
+```python
+import json
+
+
+async def wait_for_load(tab, timeout=15):
+    """Wait until the current page has finished loading."""
+    await tab
+    for _ in range(int(timeout / 0.25)):
+        try:
+            if await tab.evaluate("document.readyState") == "complete":
+                return
+        except Exception:
+            pass  # the page was mid-navigation, try again
+        await tab.sleep(0.25)
+    raise TimeoutError(f"page did not finish loading: {tab.target.url}")
+
+
+async def current_ip(tab):
+    await tab.get("https://api.ipify.org/?format=json")
+    await wait_for_load(tab)
+    body = await tab.select("body")
+    return json.loads(body.text)["ip"]
+```
+
+Compare the result with your own IP (open the same URL in your normal browser). If they match, the proxy isn't in use.
+
+**WebRTC leaks.** WebRTC, the browser technology behind video calls, can reveal your real IP address to a page even when HTTP traffic goes through a proxy. Chrome has a launch flag that stops WebRTC from using non-proxied connections:
+
+```python
+browser = await uc.start(
+    browser_args=["--force-webrtc-ip-handling-policy=disable_non_proxied_udp"]
+)
+```
+
+Test it on a WebRTC leak test page with and without the flag, and confirm that only the proxy's IP shows up.
+
+## 4. Rotating through a list of proxies
+
+Since each context can have its own proxy, rotation is a loop: open a context, do the work, close it, move on.
+
+```python
+import nodriver as uc
+
+PROXIES = [
+    "http://user:pass@proxy1.example.com:8000",
+    "http://user:pass@proxy2.example.com:8000",
+    "http://user:pass@proxy3.example.com:8000",
+]
+
+# wait_for_load() and current_ip() from section 3 go here
+
+
+async def main():
+    browser = await uc.start(
+        browser_args=["--force-webrtc-ip-handling-policy=disable_non_proxied_udp"]
+    )
+    for proxy in PROXIES:
+        tab = await browser.create_context(proxy_server=proxy)
+        try:
+            # print host:port only, never the credentials
+            print(proxy.split("@")[-1], "->", await current_ip(tab))
+
+            await tab.get("https://quotes.toscrape.com/")
+            await wait_for_load(tab)
+            print("  title:", await tab.evaluate("document.title"))
+        finally:
+            await tab.close()
+    browser.stop()
+
+
+if __name__ == "__main__":
+    uc.loop().run_until_complete(main())
+```
+
+In testing, each context's traffic went through its own proxy (confirmed in the proxy logs), including the one that required a username and password.
+
+**When not to rotate.** Rotate between *tasks*, not in the middle of one. If you log in through one IP and the next request comes from a different country, that's a strong fraud signal for most sites. For anything with a login, use a "sticky" session from your provider (most offer one) or a static ISP proxy, and keep the same IP and the same browser profile together for the whole session.
+
+## 5. A few things that trip people up
+
+- **Location mismatch.** A proxy in Germany with a browser set to US English and a US timezone looks odd. nodriver's `uc.start(lang="de-DE")` sets the browser language. Pick proxies in a region that matches the profile you're presenting.
+- **Slow proxies cause timeouts that look like bugs.** Residential proxies can add one or two seconds per request. Raise your timeouts (`tab.select(..., timeout=20)`) before assuming something is broken.
+- **One proxy per browser with `--proxy-server`.** That flag applies to the whole browser. If you need different proxies at the same time, use one context per proxy (section 4) or start separate browsers.
+- **Proxies don't fix everything.** If you're running headless, moving too fast or starting with an empty profile every time, a better IP only delays the block. The previous article in this series covers those causes.
+
+## Summary
+
+| Need | Use |
+|---|---|
+| One proxy, no password | `uc.start(browser_args=["--proxy-server=http://host:port"])` |
+| Proxy with username/password | `await browser.create_context(proxy_server="http://user:pass@host:port")` |
+| SOCKS5 with auth | `proxy_server="socks://user:pass@host:port"` |
+| Different proxies at once | One `create_context()` per proxy |
+| Confirm it works | Check the exit IP with api.ipify.org at the start of each run |
+| Prevent WebRTC leaks | `--force-webrtc-ip-handling-policy=disable_non_proxied_udp` |
+
+## Related concepts
+
+- [Proxies and IP rotation](https://versatilesparks.pages.dev/concepts/proxies): pool design, health checks and retiring bad proxies
+- [Browser profiles](https://versatilesparks.pages.dev/concepts/profiles): pairing each proxy with its own profile
+- [Fingerprints](https://versatilesparks.pages.dev/concepts/fingerprints): why language and timezone have to match the proxy region
+
+**Go deeper:** [Browser Automation Playbook](https://versatilesparks.pages.dev/books/playbook?ref=nodriver-authenticated-proxies) covers proxies and IP rotation with 9 production-ready recipes.

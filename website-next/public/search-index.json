@@ -6,7 +6,7 @@
     "title": "Anti Detection",
     "summary": "Evading modern bot detection services (Cloudflare, DataDome, Akamai) by bypassing fingerprinting tests.",
     "difficulty": "Advanced",
-    "url": "https://versatilesparks.qzz.io/concepts/anti-detection",
+    "url": "https://versatilesparks.pages.dev/concepts/anti-detection",
     "tags": [
       "bot evasion",
       "stealth",
@@ -25,7 +25,7 @@
     "title": "Authentication",
     "summary": "Evading detection while managing multi-factor logins, persistent tokens, and secure state storage.",
     "difficulty": "Intermediate",
-    "url": "https://versatilesparks.qzz.io/concepts/authentication",
+    "url": "https://versatilesparks.pages.dev/concepts/authentication",
     "tags": [
       "login",
       "credentials",
@@ -43,7 +43,7 @@
     "title": "Chrome DevTools Protocol (CDP)",
     "summary": "Interacting directly with Chrome's native debugging port for advanced monitoring and low-level control.",
     "difficulty": "Advanced",
-    "url": "https://versatilesparks.qzz.io/concepts/cdp",
+    "url": "https://versatilesparks.pages.dev/concepts/cdp",
     "tags": [
       "devtools",
       "cdp commands",
@@ -61,7 +61,7 @@
     "title": "Cookies",
     "summary": "Parsing, serializing, and injecting cookies to maintain persistent session states and bypass repeat logins.",
     "difficulty": "Beginner",
-    "url": "https://versatilesparks.qzz.io/concepts/cookies",
+    "url": "https://versatilesparks.pages.dev/concepts/cookies",
     "tags": [
       "cookie",
       "cookie jar",
@@ -79,7 +79,7 @@
     "title": "Fingerprinting",
     "summary": "Customizing browser parameters (user-agent, canvas, WebGL, fonts) to emulate distinct user devices.",
     "difficulty": "Advanced",
-    "url": "https://versatilesparks.qzz.io/concepts/fingerprints",
+    "url": "https://versatilesparks.pages.dev/concepts/fingerprints",
     "tags": [
       "device spoofing",
       "user agent",
@@ -98,7 +98,7 @@
     "title": "Network Interception",
     "summary": "Listening, blocking, modifying, and mocking HTTP requests and responses at the network boundary.",
     "difficulty": "Advanced",
-    "url": "https://versatilesparks.qzz.io/concepts/network-interception",
+    "url": "https://versatilesparks.pages.dev/concepts/network-interception",
     "tags": [
       "request blocking",
       "response mocking",
@@ -117,7 +117,7 @@
     "title": "Observability",
     "summary": "Implementing instrumentation trackers, metrics logs, and dashboards to analyze cluster health.",
     "difficulty": "Intermediate",
-    "url": "https://versatilesparks.qzz.io/concepts/observability",
+    "url": "https://versatilesparks.pages.dev/concepts/observability",
     "tags": [
       "metrics logging",
       "logs",
@@ -136,7 +136,7 @@
     "title": "Browser Profiles",
     "summary": "Isolating user directories, caches, cookies, and local storages using isolated directories.",
     "difficulty": "Beginner",
-    "url": "https://versatilesparks.qzz.io/concepts/profiles",
+    "url": "https://versatilesparks.pages.dev/concepts/profiles",
     "tags": [
       "chrome profile",
       "user data directory",
@@ -154,7 +154,7 @@
     "title": "Proxies & IP Rotation",
     "summary": "Bypassing IP-based rate limits and geographic blocks by routing requests through proxy pools.",
     "difficulty": "Intermediate",
-    "url": "https://versatilesparks.qzz.io/concepts/proxies",
+    "url": "https://versatilesparks.pages.dev/concepts/proxies",
     "tags": [
       "proxy",
       "residential proxy",
@@ -176,7 +176,7 @@
     "title": "Self-Healing & Recovery",
     "summary": "Writing intelligent retry networks and process recovery engines to survive transient failures.",
     "difficulty": "Advanced",
-    "url": "https://versatilesparks.qzz.io/concepts/recovery",
+    "url": "https://versatilesparks.pages.dev/concepts/recovery",
     "tags": [
       "failover",
       "process manager",
@@ -195,7 +195,7 @@
     "title": "Scaling & Orchestration",
     "summary": "Running concurrent browser pools inside containerized environments (Docker, Kubernetes).",
     "difficulty": "Advanced",
-    "url": "https://versatilesparks.qzz.io/concepts/scaling",
+    "url": "https://versatilesparks.pages.dev/concepts/scaling",
     "tags": [
       "concurrency",
       "browser pool",
@@ -214,7 +214,7 @@
     "title": "Persistent Sessions",
     "summary": "Reusing profiles and cookie states to maintain active authentications across browser runs.",
     "difficulty": "Intermediate",
-    "url": "https://versatilesparks.qzz.io/concepts/sessions",
+    "url": "https://versatilesparks.pages.dev/concepts/sessions",
     "tags": [
       "persistent login",
       "profile sessions",
@@ -233,7 +233,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-1",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-1",
     "tags": [
       "profiles"
     ]
@@ -246,7 +246,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-10",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-10",
     "tags": [
       "authentication"
     ]
@@ -259,7 +259,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-11",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-11",
     "tags": [
       "authentication"
     ]
@@ -272,7 +272,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-12",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-12",
     "tags": [
       "authentication"
     ]
@@ -285,7 +285,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-13",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-13",
     "tags": [
       "cookies",
       "sessions"
@@ -299,7 +299,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-14",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-14",
     "tags": [
       "cookies",
       "sessions"
@@ -313,7 +313,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-15",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-15",
     "tags": [
       "cookies",
       "sessions"
@@ -327,7 +327,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-16",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-16",
     "tags": [
       "cookies",
       "sessions"
@@ -341,7 +341,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-17",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-17",
     "tags": [
       "cookies",
       "sessions"
@@ -355,7 +355,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-18",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-18",
     "tags": [
       "cookies",
       "sessions"
@@ -369,7 +369,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-19",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-19",
     "tags": [
       "anti-detection",
       "fingerprints"
@@ -383,7 +383,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-2",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-2",
     "tags": [
       "profiles"
     ]
@@ -396,7 +396,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-20",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-20",
     "tags": [
       "anti-detection",
       "fingerprints"
@@ -410,7 +410,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-21",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-21",
     "tags": [
       "anti-detection",
       "fingerprints"
@@ -424,7 +424,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-22",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-22",
     "tags": [
       "anti-detection",
       "fingerprints"
@@ -438,7 +438,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-23",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-23",
     "tags": [
       "cdp",
       "network-interception"
@@ -452,7 +452,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-24",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-24",
     "tags": [
       "cdp",
       "network-interception"
@@ -466,7 +466,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-25",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-25",
     "tags": [
       "cdp",
       "network-interception"
@@ -480,7 +480,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-26",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-26",
     "tags": [
       "cdp",
       "network-interception"
@@ -494,7 +494,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-27",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-27",
     "tags": [
       "cdp",
       "network-interception"
@@ -508,7 +508,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-28",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-28",
     "tags": [
       "observability"
     ]
@@ -521,7 +521,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-29",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-29",
     "tags": [
       "observability"
     ]
@@ -534,7 +534,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-3",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-3",
     "tags": [
       "profiles"
     ]
@@ -547,7 +547,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-30",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-30",
     "tags": [
       "scaling"
     ]
@@ -560,7 +560,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-4",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-4",
     "tags": [
       "profiles"
     ]
@@ -573,7 +573,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-5",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-5",
     "tags": [
       "cdp"
     ]
@@ -586,7 +586,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-6",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-6",
     "tags": [
       "cdp"
     ]
@@ -599,7 +599,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-7",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-7",
     "tags": [
       "cdp"
     ]
@@ -612,7 +612,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-8",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-8",
     "tags": [
       "cdp"
     ]
@@ -625,7 +625,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "cookbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v1-9",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v1-9",
     "tags": [
       "authentication"
     ]
@@ -638,7 +638,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-1",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-1",
     "tags": [
       "profiles"
     ]
@@ -651,7 +651,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-10",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-10",
     "tags": [
       "observability",
       "recovery"
@@ -665,7 +665,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-11",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-11",
     "tags": [
       "observability",
       "recovery"
@@ -679,7 +679,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-12",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-12",
     "tags": [
       "observability",
       "recovery"
@@ -693,7 +693,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-13",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-13",
     "tags": [
       "authentication"
     ]
@@ -706,7 +706,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-14",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-14",
     "tags": [
       "authentication"
     ]
@@ -719,7 +719,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-15",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-15",
     "tags": [
       "authentication"
     ]
@@ -732,7 +732,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-16",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-16",
     "tags": [
       "authentication"
     ]
@@ -745,7 +745,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-17",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-17",
     "tags": [
       "authentication"
     ]
@@ -758,7 +758,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-18",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-18",
     "tags": [
       "authentication"
     ]
@@ -771,7 +771,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-19",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-19",
     "tags": [
       "authentication",
       "sessions",
@@ -787,7 +787,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-2",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-2",
     "tags": [
       "profiles"
     ]
@@ -800,7 +800,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-20",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-20",
     "tags": [
       "authentication",
       "sessions",
@@ -815,7 +815,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-21",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-21",
     "tags": [
       "authentication",
       "sessions",
@@ -830,7 +830,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-22",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-22",
     "tags": [
       "authentication",
       "sessions",
@@ -846,7 +846,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-23",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-23",
     "tags": [
       "network-interception"
     ]
@@ -859,7 +859,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-24",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-24",
     "tags": [
       "network-interception"
     ]
@@ -872,7 +872,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-25",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-25",
     "tags": [
       "network-interception"
     ]
@@ -885,7 +885,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-26",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-26",
     "tags": [
       "network-interception"
     ]
@@ -898,7 +898,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-27",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-27",
     "tags": [
       "network-interception"
     ]
@@ -911,7 +911,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-28",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-28",
     "tags": [
       "anti-detection",
       "fingerprints",
@@ -926,7 +926,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-29",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-29",
     "tags": [
       "anti-detection",
       "fingerprints",
@@ -941,7 +941,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-3",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-3",
     "tags": [
       "profiles"
     ]
@@ -954,7 +954,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-30",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-30",
     "tags": [
       "scaling"
     ]
@@ -967,7 +967,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-30a",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-30a",
     "tags": [
       "scaling"
     ]
@@ -980,7 +980,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-31",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-31",
     "tags": [
       "cdp",
       "network-interception",
@@ -996,7 +996,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-32",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-32",
     "tags": [
       "cdp",
       "network-interception",
@@ -1012,7 +1012,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-33",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-33",
     "tags": [
       "cdp",
       "network-interception",
@@ -1028,7 +1028,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-34",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-34",
     "tags": [
       "cdp",
       "network-interception",
@@ -1044,7 +1044,7 @@
     "summary": "",
     "difficulty": "Intermediate",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-35",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-35",
     "tags": [
       "cdp",
       "network-interception",
@@ -1060,7 +1060,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-36",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-36",
     "tags": [
       "profiles"
     ]
@@ -1073,7 +1073,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-37",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-37",
     "tags": [
       "profiles"
     ]
@@ -1086,7 +1086,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-38",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-38",
     "tags": [
       "profiles"
     ]
@@ -1099,7 +1099,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-39",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-39",
     "tags": [
       "profiles"
     ]
@@ -1112,7 +1112,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-4",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-4",
     "tags": [
       "profiles"
     ]
@@ -1125,7 +1125,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-40",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-40",
     "tags": [
       "profiles"
     ]
@@ -1138,7 +1138,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-41",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-41",
     "tags": [
       "anti-detection"
     ]
@@ -1151,7 +1151,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-42",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-42",
     "tags": [
       "anti-detection"
     ]
@@ -1164,7 +1164,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-43",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-43",
     "tags": [
       "anti-detection"
     ]
@@ -1177,7 +1177,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-44",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-44",
     "tags": [
       "anti-detection"
     ]
@@ -1190,7 +1190,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-45",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-45",
     "tags": [
       "anti-detection"
     ]
@@ -1203,7 +1203,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-46",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-46",
     "tags": [
       "scaling",
       "observability",
@@ -1218,7 +1218,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-47",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-47",
     "tags": [
       "scaling",
       "observability",
@@ -1233,7 +1233,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-48",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-48",
     "tags": [
       "scaling",
       "observability",
@@ -1248,7 +1248,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-49",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-49",
     "tags": [
       "scaling",
       "observability",
@@ -1263,7 +1263,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-5",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-5",
     "tags": [
       "profiles"
     ]
@@ -1276,7 +1276,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-50",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-50",
     "tags": [
       "scaling",
       "observability",
@@ -1291,7 +1291,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-51",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-51",
     "tags": [
       "scaling",
       "observability",
@@ -1306,7 +1306,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-52",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-52",
     "tags": [
       "network-interception"
     ]
@@ -1319,7 +1319,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-53",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-53",
     "tags": [
       "network-interception"
     ]
@@ -1332,7 +1332,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-54",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-54",
     "tags": [
       "network-interception"
     ]
@@ -1345,7 +1345,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-55",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-55",
     "tags": [
       "network-interception"
     ]
@@ -1358,7 +1358,7 @@
     "summary": "",
     "difficulty": "Advanced",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-56",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-56",
     "tags": [
       "network-interception"
     ]
@@ -1371,7 +1371,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-6",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-6",
     "tags": [
       "profiles"
     ]
@@ -1384,7 +1384,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-7",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-7",
     "tags": [
       "profiles"
     ]
@@ -1397,7 +1397,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-8",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-8",
     "tags": [
       "profiles"
     ]
@@ -1410,7 +1410,7 @@
     "summary": "",
     "difficulty": "Beginner",
     "book": "playbook",
-    "url": "https://versatilesparks.qzz.io/recipes/recipe-v2-9",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-9",
     "tags": [
       "observability",
       "recovery"
@@ -1423,7 +1423,7 @@
     "title": "Python Browser Automation Cookbook",
     "summary": "Working Smarter with nodriver",
     "version": "1.0.0",
-    "url": "https://versatilesparks.qzz.io/books/cookbook",
+    "url": "https://versatilesparks.pages.dev/books/cookbook",
     "tags": [
       "High-fidelity PDF (66 pages)",
       "Reflowable EPUB",
@@ -1437,7 +1437,7 @@
     "title": "Browser Automation Playbook",
     "summary": "Production Engineering Edition",
     "version": "2.0.0",
-    "url": "https://versatilesparks.qzz.io/books/playbook",
+    "url": "https://versatilesparks.pages.dev/books/playbook",
     "tags": [
       "High-fidelity PDF (238 pages)",
       "Reflowable EPUB",
@@ -1452,7 +1452,7 @@
     "title": "403 Forbidden on target site",
     "summary": "The server rejects the connection before any page content is delivered.",
     "difficulty": "Advanced",
-    "url": "https://versatilesparks.qzz.io/problems/403-forbidden",
+    "url": "https://versatilesparks.pages.dev/problems/403-forbidden",
     "tags": [
       "403",
       "forbidden",
@@ -1469,7 +1469,7 @@
     "title": "Browser disconnected unexpectedly",
     "summary": "The CDP WebSocket connection dropped. The browser process may have crashed or been killed.",
     "difficulty": "Advanced",
-    "url": "https://versatilesparks.qzz.io/problems/browser-disconnected",
+    "url": "https://versatilesparks.pages.dev/problems/browser-disconnected",
     "tags": [
       "browser disconnected",
       "websocket closed",
@@ -1486,7 +1486,7 @@
     "title": "CAPTCHA appears on every request",
     "summary": "Bot detection services are flagging your browser as automated. Every request is challenged.",
     "difficulty": "Advanced",
-    "url": "https://versatilesparks.qzz.io/problems/captcha-every-request",
+    "url": "https://versatilesparks.pages.dev/problems/captcha-every-request",
     "tags": [
       "captcha",
       "recaptcha",
@@ -1503,7 +1503,7 @@
     "title": "Element not found / timeout waiting for selector",
     "summary": "The target element does not exist in the DOM at the time of query, or the page hasn't finished rendering.",
     "difficulty": "Intermediate",
-    "url": "https://versatilesparks.qzz.io/problems/element-not-found",
+    "url": "https://versatilesparks.pages.dev/problems/element-not-found",
     "tags": [
       "element not found",
       "timeout",
@@ -1515,12 +1515,30 @@
   },
   {
     "type": "problem",
+    "id": "profile-corruption",
+    "slug": "profile-corruption",
+    "title": "Browser profile SQLite corruption",
+    "summary": "Unexpected termination (SIGKILL, power loss) during SQLite write operations on Cookies, History, or Login Data databases.",
+    "difficulty": "Beginner",
+    "url": "https://versatilesparks.pages.dev/problems/profile-corruption",
+    "tags": [
+      "SQLite error",
+      "database disk image is malformed",
+      "unable to open database file",
+      "profile corruption",
+      "cookies database corruption",
+      "SQLite malformed",
+      "profiles"
+    ]
+  },
+  {
+    "type": "problem",
     "id": "profile-locked",
     "slug": "profile-locked",
     "title": "Chrome profile is already in use",
     "summary": "Chrome throws this when two instances try to access the same user_data_dir simultaneously.",
     "difficulty": "Beginner",
-    "url": "https://versatilesparks.qzz.io/problems/profile-locked",
+    "url": "https://versatilesparks.pages.dev/problems/profile-locked",
     "tags": [
       "profile is already in use",
       "SingletonLock",
@@ -1537,7 +1555,7 @@
     "title": "Session cookies lost after restart",
     "summary": "Authentication state is not persisting across browser restarts or profile switches.",
     "difficulty": "Intermediate",
-    "url": "https://versatilesparks.qzz.io/problems/session-lost",
+    "url": "https://versatilesparks.pages.dev/problems/session-lost",
     "tags": [
       "session lost",
       "cookies cleared",

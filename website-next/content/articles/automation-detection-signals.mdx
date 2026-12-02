@@ -1,0 +1,130 @@
+---
+title: What Automation Detection Looks Like in 2026
+description: Anti-bot systems evaluate seven signal layers — network, browser, behavior, timing, volume, account, history. A catalog of the signals, which ones you can change, and which you shouldn't.
+tags: [nodriver, python, browser-automation, anti-detection]
+date: 2026-07-29
+canonical_url: https://versatilesparks.pages.dev/concepts/anti-detection
+cover_image: 
+---
+
+*This article is adapted from the Python Browser Automation Cookbook.*
+
+An e-commerce price monitor ran successfully for eight months. It scraped prices every six hours. In month nine the marketplace deployed DataDome — and the automation started returning HTTP 403, but only on product pages. Login and search still worked.
+
+The developer noticed "some prices are missing." The automation had silently fallen back to cached pages returning empty product data. The dashboard stayed green because requests succeeded — the responses were just empty.
+
+The automation was designed to be stealthy: randomized delays, rotating viewports, residential proxies. None of it helped, because the detection was on the API layer, not the browser layer.
+
+---
+
+## Detection Is Multi-Layer
+
+Anti-bot systems (Cloudflare, DataDome, Akamai, Imperva) evaluate signals across multiple layers simultaneously. Knowing which layer you're detected on determines what can actually fix it:
+
+| Layer | Signals Evaluated | Can You Control? | Should You Change It? |
+|-------|------------------|-----------------|----------------------|
+| Network | IP reputation, TLS handshake, request timing, CDN behavior | Partially (proxy, IP rotation) | Yes, within rate limits |
+| Browser | User agent, WebGL, fonts, screen, `navigator.webdriver` | Yes (browser config) | Yes, minor adjustments |
+| Behavior | Scroll speed, mouse movement, click timing, navigation flow | Partially (natural delays) | Rarely — behavior is functional |
+| Timing | Request frequency, time-of-day patterns, inter-request intervals | Yes (rate limiting, scheduling) | Yes — off-peak hours |
+| Volume | Total requests per IP, per account, per session | Yes (reduce scope, distribute) | Yes — distribute across IPs/accounts |
+| Account | Login history, action types, data access patterns | No (server-side) | Never — the account is the identity |
+| History | Previous blocks, suspicious activity flags | No (server-side) | Never — cannot change the past |
+
+This matrix answers the practical question: *"I was detected. What do I change?"* Detection on the infrastructure layer (IP reputation, volume) won't be fixed by browser signals. Detection at the account level won't be fixed by changing IPs.
+
+---
+
+## The Signal Catalog — What Actually Matters
+
+Not all browser signals are equal to detection systems:
+
+| Signal | Impact | Action |
+|--------|--------|--------|
+| `navigator.webdriver` | High — explicitly flags automation | Disable if detectable |
+| User agent | Medium — must match Chrome version | Use real Chrome UA |
+| Screen resolution | Low — many humans use standard sizes | Keep production-appropriate size |
+| Font list | Low — server-side detection is rare | Install standard fonts |
+| WebGL fingerprint | Low — mostly used for persistent tracking | Leave default |
+| Request timing | High — pattern matters more than fingerprint | Randomize delays naturally |
+
+The single most detectable signal is `navigator.webdriver === true`. nodriver's `launch_browser()` disables this by default:
+
+```python
+from common.browser import launch_browser
+
+browser = await launch_browser(
+    arguments=[
+        "--disable-blink-features=AutomationControlled",
+    ]
+)
+```
+
+If you're detected despite this, the detection is on the network layer — IP, TLS, request pattern — and no browser flag will change that.
+
+---
+
+## Challenges Come in Types
+
+Treating all challenges as equal is itself a mistake:
+
+| Challenge | What it means | Correct response |
+|-----------|---------------|------------------|
+| CAPTCHA | Requires human intervention | Pause for manual intervention — never attempt bypass |
+| Rate-limit block | You're too fast | Cooldown, then slow down |
+| IP block | Infrastructure-level decision | Proxy rotation / infrastructure change |
+| 403 on some pages | Layer-specific detection (like the DataDome case) | Log as distinct failure class, collect evidence |
+
+Responding to each incorrectly wastes time and fails. Log the challenge type for trend analysis.
+
+---
+
+## What Makes Detection Worse
+
+- **Randomizing delays without understanding detection.** Inconsistent behavior is *more* detectable, not less. A human does not wait exactly 5.0 seconds between clicks — but a uniform random 250–350 ms interval is just as mechanical as a fixed one.
+- **Over-blocking resources.** Blocking all images, fonts, and CSS creates an abnormal request pattern — some systems flag browsers that don't load images. Block only what meaningfully affects performance.
+- **Ignoring rate limits.** Sending 110 requests/minute against a 100/minute limit — and retrying faster after a block — gets the IP permanently blocked. Calculate delay from the target's response headers when available.
+- **Running during business hours.** A scraper at 2 PM on a weekday looks like an attack. A scraper at 3 AM looks like maintenance. Schedule non-urgent work off-peak.
+- **No challenge detection.** An automation that silently extracts CAPTCHA page HTML stores garbage as if it were valid data.
+
+---
+
+## The Fix: Detect, Classify, Collect Evidence
+
+```python
+async def fetch_product_page(browser, url):
+    page = await browser.get(url)
+    if page.status == 403:
+        record("challenge", kind="http_403", layer="network", url=url)
+        await capture_evidence(browser)   # screenshot + HTML
+        raise ChallengeError("blocked on product pages")
+    if not page_has_product_data(page):
+        record("challenge", kind="empty_response", layer="api", url=url)
+        raise ChallengeError("empty product data — possible silent block")
+    return page
+```
+
+The response validation is the fix for the DataDome incident: a 403 or an empty product response becomes a **distinct failure class**, not success. The dashboard goes red when data is missing, and evidence is archived before anything is retried.
+
+---
+
+## The Bottom Line
+
+Detection is a systems problem. Browser fingerprint changes don't help when detection is at the network layer; IP changes don't help when the account itself is flagged. Engineer for the layers you control — browser config, timing, volume, off-peak scheduling — and design every challenge as a visible, classified failure with evidence. An automation that detects a challenge and archives evidence is operating correctly. An automation that silently fails is not.
+
+---
+
+**Go deeper:** The [Python Browser Automation Cookbook](https://gum.co/python-browser-automation-cookbook?ref=automation-detection-signals) covers challenge detection, resilient automation contracts, and the full detection matrix with ready-to-run recipes:
+
+* 30+ production recipes, including stealth configuration and recovery patterns
+* Challenge classification and evidence collection logic
+* Rate limiting and off-peak scheduling patterns
+* Explanations of *why* detection happens — not just what to toggle
+
+Every recipe is written for nodriver and tested in the conditions this article describes.
+
+👉 [Python Browser Automation Cookbook](https://gum.co/python-browser-automation-cookbook?ref=automation-detection-signals)
+
+---
+
+*Questions or corrections? Drop a comment below. I reply to every one.*
