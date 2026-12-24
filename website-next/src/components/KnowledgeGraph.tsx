@@ -24,11 +24,14 @@ interface KnowledgeGraphProps {
 const MIN_ZOOM = 0.4;
 const MAX_ZOOM = 3;
 const ZOOM_STEP = 0.15;
+const VIEW_W = 800;
+const VIEW_H = 960;
+const VIEW_CENTER = { x: VIEW_W / 2, y: VIEW_H / 2 };
 
 export default function KnowledgeGraph({ activeConceptId, onSelectConcept, db }: KnowledgeGraphProps) {
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [view, setView] = useState({ zoom: 1, panX: 0, panY: 0 });
+  const { zoom } = view;
   const [isPanning, setIsPanning] = useState(false);
   const panStart = useRef({ x: 0, y: 0, panX: 0, panY: 0, moved: false });
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -93,59 +96,74 @@ export default function KnowledgeGraph({ activeConceptId, onSelectConcept, db }:
   };
 
   // ---- Zoom helpers ----
+  // zoom and pan live in one state object so every update is a pure functional
+  // update (no stale closures on rapid wheel/button input, StrictMode-safe).
+  // pan is expressed in SVG viewBox units (it is applied inside the SVG transform).
   const clampZoom = (z: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z));
 
-  const zoomBy = useCallback((factor: number, centerSvg?: { x: number; y: number }) => {
-    setZoom(prevZoom => {
-      const next = clampZoom(prevZoom * factor);
-      if (centerSvg && svgRef.current && next !== prevZoom) {
-        // Keep cursor-centered zoom: shift pan so the same viewBox point stays under cursor.
-        // viewBox coords of cursor = (centerSvg - pan) / prevZoom
-        // After zoom we want: viewBox coord * nextZoom + newPan = centerSvg
-        // => newPan = centerSvg - viewBoxCoord * nextZoom
-        const vbX = (centerSvg.x - pan.x) / prevZoom;
-        const vbY = (centerSvg.y - pan.y) / prevZoom;
-        setPan({
-          x: centerSvg.x - vbX * next,
-          y: centerSvg.y - vbY * next
-        });
-      }
-      return next;
+  const zoomBy = useCallback((factor: number, anchor: { x: number; y: number } = VIEW_CENTER) => {
+    setView(prev => {
+      const next = clampZoom(prev.zoom * factor);
+      if (next === prev.zoom) return prev;
+      // Keep the graph point under 'anchor' (viewBox coords) fixed on screen.
+      const gx = (anchor.x - prev.panX) / prev.zoom;
+      const gy = (anchor.y - prev.panY) / prev.zoom;
+      return { zoom: next, panX: anchor.x - gx * next, panY: anchor.y - gy * next };
     });
-  }, [pan.x, pan.y]);
+  }, []);
 
-  const handleWheel = (e: React.WheelEvent<SVGSVGElement>) => {
-    // Only zoom when pointer is over the SVG, never hijack the whole page.
-    e.preventDefault();
+  // Convert client (screen) coordinates to SVG viewBox coordinates.
+  const clientToSvg = useCallback((clientX: number, clientY: number) => {
+    const svg = svgRef.current;
+    if (!svg) return { ...VIEW_CENTER };
+    const ctm = svg.getScreenCTM();
+    if (ctm) {
+      const inv = ctm.inverse();
+      return {
+        x: inv.a * clientX + inv.c * clientY + inv.e,
+        y: inv.b * clientX + inv.d * clientY + inv.f
+      };
+    }
+    // Fallback: preserveAspectRatio="xMidYMid meet" math.
+    const rect = svg.getBoundingClientRect();
+    const scale = Math.min(rect.width / VIEW_W, rect.height / VIEW_H) || 1;
+    const offX = (rect.width - VIEW_W * scale) / 2;
+    const offY = (rect.height - VIEW_H * scale) / 2;
+    return { x: (clientX - rect.left - offX) / scale, y: (clientY - rect.top - offY) / scale };
+  }, []);
+
+  // Native non-passive wheel listener so preventDefault actually stops page scroll.
+  useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
-    const rect = svg.getBoundingClientRect();
-    const cursor = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-    const factor = e.deltaY < 0 ? 1 + ZOOM_STEP : 1 - ZOOM_STEP;
-    zoomBy(factor, cursor);
-  };
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      if (e.deltaY === 0) return;
+      const factor = e.deltaY < 0 ? 1 + ZOOM_STEP : 1 - ZOOM_STEP;
+      zoomBy(factor, clientToSvg(e.clientX, e.clientY));
+    };
+    svg.addEventListener("wheel", onWheel, { passive: false });
+    return () => svg.removeEventListener("wheel", onWheel);
+  }, [zoomBy, clientToSvg]);
 
   // ---- Pan helpers ----
   const onPointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
-    // Only initiate pan with primary button; ignore when starting on a node (let node onClick fire).
     if (e.button !== 0) return;
     (e.target as Element).setPointerCapture?.(e.pointerId);
-    panStart.current = {
-      x: e.clientX,
-      y: e.clientY,
-      panX: pan.x,
-      panY: pan.y,
-      moved: false
-    };
+    const p = clientToSvg(e.clientX, e.clientY);
+    panStart.current = { x: p.x, y: p.y, panX: view.panX, panY: view.panY, moved: false };
     setIsPanning(true);
   };
 
   const onPointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     if (!isPanning) return;
-    const dx = e.clientX - panStart.current.x;
-    const dy = e.clientY - panStart.current.y;
+    // Deltas in viewBox units so the map tracks the cursor 1:1 at any width.
+    const p = clientToSvg(e.clientX, e.clientY);
+    const dx = p.x - panStart.current.x;
+    const dy = p.y - panStart.current.y;
     if (Math.abs(dx) + Math.abs(dy) > 3) panStart.current.moved = true;
-    setPan({ x: panStart.current.panX + dx, y: panStart.current.panY + dy });
+    const { panX, panY } = panStart.current;
+    setView(prev => ({ ...prev, panX: panX + dx, panY: panY + dy }));
   };
 
   const onPointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
@@ -154,8 +172,7 @@ export default function KnowledgeGraph({ activeConceptId, onSelectConcept, db }:
   };
 
   const resetView = () => {
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
+    setView({ zoom: 1, panX: 0, panY: 0 });
   };
 
   // Keyboard zoom (when graph panel is focused)
@@ -226,7 +243,6 @@ export default function KnowledgeGraph({ activeConceptId, onSelectConcept, db }:
           viewBox="0 0 800 960"
           className="w-full h-full select-none"
           style={{ cursor: cursorStyle, touchAction: "none" }}
-          onWheel={handleWheel}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -243,7 +259,7 @@ export default function KnowledgeGraph({ activeConceptId, onSelectConcept, db }:
             </marker>
           </defs>
 
-          <g transform={`translate(${pan.x} ${pan.y}) scale(${zoom})`}>
+          <g transform={`translate(${view.panX} ${view.panY}) scale(${zoom})`}>
             {/* Connection lines */}
             {connections.map(conn => {
               const highlight = getLineHighlight(conn.from.id, conn.to.id);
