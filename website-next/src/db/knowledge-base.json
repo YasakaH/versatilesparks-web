@@ -166,6 +166,18 @@
             "nodriver",
             "Docker"
           ]
+        },
+        {
+          "id": "recipe-v2-45a",
+          "title": "Automating Virtualized Lists",
+          "slug": "recipe-v2-45a",
+          "book": "playbook",
+          "difficulty": "Advanced",
+          "environment": [
+            "Python",
+            "nodriver",
+            "Docker"
+          ]
         }
       ],
       "books": [
@@ -1817,7 +1829,7 @@
       "compatible_with": "Chrome >= 110",
       "last_reviewed": "2026-07-19",
       "slug": "proxies",
-      "body": "Proxies mask your crawler's origin IP address. To scrape at scale, you must rotate residential, datacenter, and mobile proxies dynamically while managing session cookies and headers.\n\n### Strategic Implementation\n\n1. **Residential Proxy Pools:** Use proxies with residential ISP associations to bypass Akamai and Cloudflare IP reputation scores.\n2. **Backconnect Gateways:** Route requests through a single entry point that auto-rotates IPs on every request or connection run.\n3. **Authentication & Protocol:** Configure proxies in nodriver using Chrome command-line args (`--proxy-server=http://user:pass@ip:port`).",
+      "body": "Proxies mask your crawler's origin IP address. To scrape at scale, you must rotate residential, datacenter, and mobile proxies dynamically while managing session cookies and headers.\n\n**Related book:** The [Browser Automation Playbook](/books/playbook/) covers proxies and IP rotation in 9 of its 58 production recipes. For the basics of launching and configuring nodriver, see the [Python Browser Automation Cookbook](/books/cookbook/).\n\n### Strategic Implementation\n\n1. **Residential Proxy Pools:** Use proxies with residential ISP associations to bypass Akamai and Cloudflare IP reputation scores.\n2. **Backconnect Gateways:** Route requests through a single entry point that auto-rotates IPs on every request or connection run.\n3. **Authentication & Protocol:** Don't put the username and password in Chrome's `--proxy-server` flag. Pass them to `browser.create_context()` instead.\n\n### Authenticated Proxies in nodriver\n\nIn a test with nodriver 0.50.99 and Chrome 157, `--proxy-server=http://user:pass@host:port` failed with `ERR_NO_SUPPORTED_PROXIES`. Use a browser context instead. nodriver starts a local forwarder that adds the proxy credentials:\n\n```python\nimport nodriver as uc\n\nasync def main():\n    browser = await uc.start()\n    try:\n        tab = await browser.create_context(\n            \"https://example.com/\",\n            proxy_server=\"http://user:pass@host:port\",\n        )\n        await tab.sleep(3)\n    finally:\n        browser.stop()\n\nif __name__ == \"__main__\":\n    uc.loop().run_until_complete(main())\n```\n\nReplace `user`, `pass`, `host`, and `port` with your proxy details, and keep real credentials out of shared code. For full production setups with proxy pools and health checks, see the [Browser Automation Playbook](/books/playbook/). The [Python Browser Automation Cookbook](/books/cookbook/) covers everyday nodriver proxy fixes.\n\n### Common Proxy Questions\n\n**Why does `--proxy-server=http://user:pass@host:port` fail in Chrome and nodriver?**\n\nIn Chrome 157, the page fails with `ERR_NO_SUPPORTED_PROXIES`, because Chrome rejects a `--proxy-server` value that contains credentials. Older Chrome versions ignored the username and password, connected to the proxy, and then showed a login dialog. Use `browser.create_context()` as shown above, or launch Chrome with `--proxy-server=http://host:port` and answer the proxy's authentication challenge through the Chrome DevTools Protocol, using the Fetch domain's `authRequired` event. [Why authenticated proxies fail in Chrome and nodriver](https://dev.to/fromyasaka/why-proxy-serverhttpuserpasshostport-fails-in-chrome-and-nodriver-and-what-actually-works-28nf) shows both approaches.\n\n**How do I avoid IP, WebRTC, and timezone leaks when using a proxy?**\n\nA proxy only changes where the browser's normal traffic comes from. WebRTC can still send traffic that reveals your real IP, so check it, or limit WebRTC to proxied routes. Sites can also compare the proxy IP's location with the browser's timezone, language, and locale, so those should match the proxy's region. After setup, load an IP-check page through the browser and confirm it shows the proxy IP and not yours.\n\n**When should I use sticky proxies instead of rotating proxies?**\n\nUse a sticky session when one visit spans several requests that must come from the same IP, such as logging in, paging through results, or keeping items in a cart. Use rotation when each request is independent, such as collecting many public pages, so no single IP sends too many requests. Keep the browser profile, cookies, and proxy session together: a login cookie that suddenly arrives from a different IP is a common reason sessions get challenged.\n\n**Where can I find full production implementations?**\n\nThe [Browser Automation Playbook](/books/playbook/) covers proxies and IP rotation in 9 of its 58 production recipes, including multi-account isolation and stealth configuration. If you're still learning nodriver basics, start with the [Python Browser Automation Cookbook](/books/cookbook/).",
       "_file": "proxies.mdx",
       "related": [
         "fingerprints",
@@ -6038,6 +6050,42 @@
           "title": "Self-Healing & Recovery",
           "slug": "recovery",
           "summary": "Writing intelligent retry networks and process recovery engines to survive transient failures.",
+          "difficulty": "Advanced"
+        }
+      ],
+      "bookObject": {
+        "id": "playbook",
+        "title": "Browser Automation Playbook",
+        "slug": "playbook",
+        "version": "2.0.0"
+      },
+      "prerequisites": []
+    },
+    {
+      "id": "recipe-v2-45a",
+      "title": "Automating Virtualized Lists",
+      "concepts": [
+        "anti-detection"
+      ],
+      "difficulty": "Advanced",
+      "environment": [
+        "Python",
+        "nodriver",
+        "Docker"
+      ],
+      "downloads": [
+        "recipes/ch11/45_virtualized_lists.py"
+      ],
+      "book": "playbook",
+      "slug": "recipe-v2-45a",
+      "body": "This recipe covers 'Automating Virtualized Lists' from Chapter 11 of the Browser Automation Playbook.\n\nVirtualized lists render only some of their items at a time. This recipe collects the visible items, scrolls, and removes duplicates as new items appear.",
+      "_file": "recipe-v2-45a.mdx",
+      "conceptObjects": [
+        {
+          "id": "anti-detection",
+          "title": "Anti Detection",
+          "slug": "anti-detection",
+          "summary": "Evading modern bot detection services (Cloudflare, DataDome, Akamai) by bypassing fingerprinting tests.",
           "difficulty": "Advanced"
         }
       ],

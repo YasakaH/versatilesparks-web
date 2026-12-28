@@ -1564,5 +1564,18 @@
       "session expired",
       "sessions"
     ]
+  },
+  {
+    "type": "recipe",
+    "id": "recipe-v2-45a",
+    "slug": "recipe-v2-45a",
+    "title": "Automating Virtualized Lists",
+    "summary": "",
+    "difficulty": "Advanced",
+    "book": "playbook",
+    "url": "https://versatilesparks.pages.dev/recipes/recipe-v2-45a",
+    "tags": [
+      "anti-detection"
+    ]
   }
 ]
