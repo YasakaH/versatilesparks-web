@@ -4,7 +4,7 @@ import db from "../../../db/knowledge-base.json";
 import type { Recipe } from "../../../types/knowledge";
 import RecipePageClient from "../../../components/RecipePageClient";
 
-const SITE_URL = "https://versatilesparks.pages.dev";
+const SITE_URL = "https://versatilesparks.qzz.io";
 
 interface PageProps {
     params: Promise<{ slug: string }>;

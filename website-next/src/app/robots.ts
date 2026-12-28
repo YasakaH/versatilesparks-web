@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://versatilesparks.pages.dev";
+const SITE_URL = "https://versatilesparks.qzz.io";
 
 // Required for `output: export` static builds.
 export const dynamic = "force-static";
@@ -14,7 +14,7 @@ export default function robots(): MetadataRoute.Robots {
                 disallow: ["/api/"],
             },
         ],
-        sitemap: [`${SITE_URL}/sitemap.xml`, "https://versatilesparks.qzz.io/sitemap.xml"],
+        sitemap: `${SITE_URL}/sitemap.xml`,
         host: SITE_URL,
     };
 }

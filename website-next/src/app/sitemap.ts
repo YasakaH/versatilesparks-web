@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import db from "../db/knowledge-base.json";
 
-const SITE_URL = "https://versatilesparks.pages.dev";
+const SITE_URL = "https://versatilesparks.qzz.io";
 
 // Required for `output: export` static builds.
 export const dynamic = "force-static";

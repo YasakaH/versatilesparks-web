@@ -5,10 +5,10 @@ import ProblemIndexClient from "../../components/ProblemIndexClient";
 export const metadata: Metadata = {
     title: "Browser Automation Error Reference — Versatile Sparks",
     description: "Browse common browser automation errors, their root causes, and production fixes. Search by error message, symptom, or concept.",
-    alternates: { canonical: "https://versatilesparks.pages.dev/problems" },
+    alternates: { canonical: "https://versatilesparks.qzz.io/problems" },
     openGraph: {
         type: "website",
-        url: "https://versatilesparks.pages.dev/problems",
+        url: "https://versatilesparks.qzz.io/problems",
         title: "Browser Automation Error Reference — Versatile Sparks",
         description: "Browse common browser automation errors, their root causes, and production fixes.",
     },
