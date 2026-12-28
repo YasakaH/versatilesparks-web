@@ -18,6 +18,8 @@ last_reviewed: "2026-07-18"
 
 Chrome uses User Data Directories to store configuration profiles. Maintaining isolated profile directories allows concurrent daemons to run without colliding.
 
+**Related book:** The [Python Browser Automation Cookbook](/books/cookbook/) covers saving and reusing logged-in sessions, and [Why Your nodriver Browser Profiles Break](/blog/why-browser-profiles-break/) walks through the common profile failures. For isolating many profiles in production, see the [Browser Automation Playbook](/books/playbook/).
+
 ### Implementation Checklist
 
 1. **Path Isolation:** Give each daemon container a dedicated profile subdirectory.

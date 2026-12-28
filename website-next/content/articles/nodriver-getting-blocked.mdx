@@ -17,6 +17,8 @@ nodriver already avoids the most obvious automation signal. It doesn't use WebDr
 
 This article covers how to tell that you're actually blocked, the common causes in rough order of how often they matter, and tested code for detecting blocks and backing off. The examples use nodriver 0.50 and Chrome 156 (November 2026).
 
+**Related book:** The [Browser Automation Playbook](/books/playbook/) covers anti-detection and recovery in its 58 production recipes. If you're newer to nodriver, start with the [Python Browser Automation Cookbook](/books/cookbook/).
+
 **First, a ground rule.** These techniques are for automating sites you're allowed to automate. Read the site's terms and robots.txt, use an official API where one exists, and keep your load on the site low. Being blocked is often the site telling you to slow down, and it's worth listening.
 
 ## Step 0: Make sure it really is a block
