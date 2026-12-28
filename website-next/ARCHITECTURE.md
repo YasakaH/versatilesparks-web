@@ -1,6 +1,6 @@
 # Browser Engineering Knowledge System — Architecture
 
-> Site: https://versatilesparks.pages.dev
+> Site: https://versatilesparks.qzz.io
 > Repo: `website-next/` (Next.js 16 static export)
 > Deploy: Cloudflare Pages via GitHub Actions
 > Source of rationale: Hermes state.db conversations (see ANCHORED_SUMMARY.md at repo root)
@@ -96,7 +96,7 @@ Added HPF (Hierarchical Provenance Framework) reasoning engine under `tools/hpf-
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                    Cloudflare Pages                      │
-│        https://versatilesparks.pages.dev                 │
+│        https://versatilesparks.qzz.io                   │
 │                         ▲                                │
 │                         │ deploy                         │
 │                    GitHub Actions                        │
@@ -397,7 +397,7 @@ Steps:
 
 ### Domain
 
-- Custom domain: `versatilesparks.pages.dev` (canonical; `versatilesparks.qzz.io` legacy per D-028)
+- Custom domain: `versatilesparks.qzz.io` (canonical; also served at `versatilesparks.pages.dev`)
 - DNS managed by Cloudflare
 - Static files served from Cloudflare Pages global edge network
 

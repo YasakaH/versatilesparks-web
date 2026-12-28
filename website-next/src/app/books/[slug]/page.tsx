@@ -4,7 +4,7 @@ import db from "../../../db/knowledge-base.json";
 import type { Book } from "../../../types/knowledge";
 import BookPageClient from "../../../components/BookPageClient";
 
-const SITE_URL = "https://versatilesparks.pages.dev";
+const SITE_URL = "https://versatilesparks.qzz.io";
 
 interface PageProps {
     params: Promise<{ slug: string }>;
