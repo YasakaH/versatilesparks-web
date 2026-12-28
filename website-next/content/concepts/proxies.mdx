@@ -24,13 +24,37 @@ Proxies mask your crawler's origin IP address. To scrape at scale, you must rota
 
 1. **Residential Proxy Pools:** Use proxies with residential ISP associations to bypass Akamai and Cloudflare IP reputation scores.
 2. **Backconnect Gateways:** Route requests through a single entry point that auto-rotates IPs on every request or connection run.
-3. **Authentication & Protocol:** Configure proxies in nodriver using Chrome command-line args (`--proxy-server=http://user:pass@ip:port`).
+3. **Authentication & Protocol:** Don't put the username and password in Chrome's `--proxy-server` flag. Pass them to `browser.create_context()` instead.
+
+### Authenticated Proxies in nodriver
+
+In a test with nodriver 0.50.99 and Chrome 157, `--proxy-server=http://user:pass@host:port` failed with `ERR_NO_SUPPORTED_PROXIES`. Use a browser context instead. nodriver starts a local forwarder that adds the proxy credentials:
+
+```python
+import nodriver as uc
+
+async def main():
+    browser = await uc.start()
+    try:
+        tab = await browser.create_context(
+            "https://example.com/",
+            proxy_server="http://user:pass@host:port",
+        )
+        await tab.sleep(3)
+    finally:
+        browser.stop()
+
+if __name__ == "__main__":
+    uc.loop().run_until_complete(main())
+```
+
+Replace `user`, `pass`, `host`, and `port` with your proxy details, and keep real credentials out of shared code. For full production setups with proxy pools and health checks, see the [Browser Automation Playbook](/books/playbook/). The [Python Browser Automation Cookbook](/books/cookbook/) covers everyday nodriver proxy fixes.
 
 ### Common Proxy Questions
 
 **Why does `--proxy-server=http://user:pass@host:port` fail in Chrome and nodriver?**
 
-Chrome reads the proxy address from `--proxy-server` but ignores the username and password in it. When the proxy asks for credentials, Chrome opens a proxy login dialog, and a script that doesn't answer it just hangs or fails. The usual fix is to leave the credentials out of the flag and answer the proxy's authentication challenge through the Chrome DevTools Protocol, using the Fetch domain's `authRequired` event. [Authenticated Proxies in nodriver Without Leaking Your Real IP](/blog/nodriver-authenticated-proxies/) shows this setup step by step.
+In Chrome 157, the page fails with `ERR_NO_SUPPORTED_PROXIES`, because Chrome rejects a `--proxy-server` value that contains credentials. Older Chrome versions ignored the username and password, connected to the proxy, and then showed a login dialog. Use `browser.create_context()` as shown above, or launch Chrome with `--proxy-server=http://host:port` and answer the proxy's authentication challenge through the Chrome DevTools Protocol, using the Fetch domain's `authRequired` event. [Why authenticated proxies fail in Chrome and nodriver](https://dev.to/fromyasaka/why-proxy-serverhttpuserpasshostport-fails-in-chrome-and-nodriver-and-what-actually-works-28nf) shows both approaches.
 
 **How do I avoid IP, WebRTC, and timezone leaks when using a proxy?**
 
