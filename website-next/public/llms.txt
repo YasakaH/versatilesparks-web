@@ -1,0 +1,23 @@
+# Versatile Sparks
+
+> Versatile Sparks publishes practical guides on Python browser automation with nodriver, covering production proxy handling, session persistence, and anti-detection patterns.
+> Written by Yasaka Hanini.
+
+## Books
+
+- [Python Browser Automation Cookbook](https://versatilesparks.qzz.io/books/cookbook/): 30 practical nodriver recipes.
+- [Browser Automation Playbook](https://versatilesparks.qzz.io/books/playbook/): 58 recipes and 5 case studies on production browser automation.
+- [Free Sample PDF: Fixing Chrome Proxy Auth in nodriver](https://haniniverse74.gumroad.com/l/nodriver-free-sample): A free 4-page sample on fixing proxy authentication in Chrome and nodriver.
+
+## Key Guides & Concepts
+
+- [Proxies & IP Rotation](https://versatilesparks.qzz.io/concepts/proxies/): How proxies and IP rotation work, why credentials in Chrome's --proxy-server flag fail, and answers to common proxy questions.
+- [Browser Profiles](https://versatilesparks.qzz.io/concepts/profiles/): Isolating user directories, caches, cookies, and local storage with separate profile directories.
+- [Fingerprinting](https://versatilesparks.qzz.io/concepts/fingerprints/): Browser parameters such as user agent, canvas, WebGL, and fonts that sites use to identify devices.
+- [Network Interception](https://versatilesparks.qzz.io/concepts/network-interception/): Listening to, blocking, modifying, and mocking HTTP requests and responses through the Chrome DevTools Protocol.
+- [Observability](https://versatilesparks.qzz.io/concepts/observability/): Logging, metrics, and monitoring for browser automation runs.
+- [Why Your nodriver Browser Profiles Break (and How to Fix Them)](https://versatilesparks.qzz.io/blog/why-browser-profiles-break/): Why a saved profile hangs on launch or asks for login again, and how to build reliable sessions.
+- [5 Mistakes New nodriver Users Make (and How to Avoid Them)](https://versatilesparks.qzz.io/blog/5-mistakes-nodriver-beginners/): Five common nodriver mistakes and how to fix each one.
+- [nodriver vs Playwright in 2026](https://versatilesparks.qzz.io/blog/nodriver-vs-playwright/): The same scraper in both tools, what each was built for, and the detection difference measured on Chrome 156.
+- [Authenticated Proxies in nodriver Without Leaking Your Real IP](https://versatilesparks.qzz.io/blog/nodriver-authenticated-proxies/): Why user:pass in --proxy-server fails, per-context proxies with create_context, and how to confirm the exit IP.
+- [Why Your nodriver Scraper Gets Blocked (And How to Fix It)](https://versatilesparks.qzz.io/blog/nodriver-getting-blocked/): How to tell a real block from a bug, and the seven causes in the order they matter.
