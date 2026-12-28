@@ -18,8 +18,28 @@ last_reviewed: "2026-07-19"
 
 Proxies mask your crawler's origin IP address. To scrape at scale, you must rotate residential, datacenter, and mobile proxies dynamically while managing session cookies and headers.
 
+**Related book:** The [Browser Automation Playbook](/books/playbook/) covers proxies and IP rotation in 9 of its 58 production recipes. For the basics of launching and configuring nodriver, see the [Python Browser Automation Cookbook](/books/cookbook/).
+
 ### Strategic Implementation
 
 1. **Residential Proxy Pools:** Use proxies with residential ISP associations to bypass Akamai and Cloudflare IP reputation scores.
 2. **Backconnect Gateways:** Route requests through a single entry point that auto-rotates IPs on every request or connection run.
 3. **Authentication & Protocol:** Configure proxies in nodriver using Chrome command-line args (`--proxy-server=http://user:pass@ip:port`).
+
+### Common Proxy Questions
+
+**Why does `--proxy-server=http://user:pass@host:port` fail in Chrome and nodriver?**
+
+Chrome reads the proxy address from `--proxy-server` but ignores the username and password in it. When the proxy asks for credentials, Chrome opens a proxy login dialog, and a script that doesn't answer it just hangs or fails. The usual fix is to leave the credentials out of the flag and answer the proxy's authentication challenge through the Chrome DevTools Protocol, using the Fetch domain's `authRequired` event. [Authenticated Proxies in nodriver Without Leaking Your Real IP](/blog/nodriver-authenticated-proxies/) shows this setup step by step.
+
+**How do I avoid IP, WebRTC, and timezone leaks when using a proxy?**
+
+A proxy only changes where the browser's normal traffic comes from. WebRTC can still send traffic that reveals your real IP, so check it, or limit WebRTC to proxied routes. Sites can also compare the proxy IP's location with the browser's timezone, language, and locale, so those should match the proxy's region. After setup, load an IP-check page through the browser and confirm it shows the proxy IP and not yours.
+
+**When should I use sticky proxies instead of rotating proxies?**
+
+Use a sticky session when one visit spans several requests that must come from the same IP, such as logging in, paging through results, or keeping items in a cart. Use rotation when each request is independent, such as collecting many public pages, so no single IP sends too many requests. Keep the browser profile, cookies, and proxy session together: a login cookie that suddenly arrives from a different IP is a common reason sessions get challenged.
+
+**Where can I find full production implementations?**
+
+The [Browser Automation Playbook](/books/playbook/) covers proxies and IP rotation in 9 of its 58 production recipes, including multi-account isolation and stealth configuration. If you're still learning nodriver basics, start with the [Python Browser Automation Cookbook](/books/cookbook/).
