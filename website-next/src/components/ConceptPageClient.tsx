@@ -258,6 +258,26 @@ export default function ConceptPageClient({ conceptId }: ConceptPageClientProps)
 
                     <section id="section-coverage" className="border-t border-[#242424] pt-8">
                         <h2 className="text-xl font-bold text-[#f5f2eb] mb-4">Book Coverage</h2>
+                        <div className="mb-4 p-4 border border-[#242424] bg-[#111111] rounded flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div>
+                                <h5 className="text-sm font-bold text-[#f5f2eb]">Try the Free 4-Page nodriver Sample</h5>
+                                <span className="text-xs text-[#8a8a8a] block mt-0.5">
+                                    Authenticated proxies in Chrome &amp; nodriver (ERR_NO_SUPPORTED_PROXIES), two tested fixes, and proxy leak checks.
+                                </span>
+                            </div>
+                            <a
+                                href={`https://haniniverse74.gumroad.com/l/nodriver-free-sample?ref=concept-${conceptId}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => {
+                                    (window as any).dataLayer = (window as any).dataLayer || [];
+                                    (window as any).dataLayer.push({ event: "cta_click", cta_type: "free_sample", source_page: `/concepts/${conceptId}/` });
+                                }}
+                                className="px-4 py-2 text-xs font-semibold rounded bg-[#f5f2eb] text-[#090909] hover:bg-[#e2dfd7] transition-all whitespace-nowrap text-center"
+                            >
+                                Get Free Sample &rarr;
+                            </a>
+                        </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {["cookbook", "playbook"].map((bookId) => {
                                 const book = db.books.find((b) => b.id === bookId);

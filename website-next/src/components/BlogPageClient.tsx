@@ -100,6 +100,69 @@ export default function BlogPageClient({ article, concepts }: BlogPageClientProp
                         <p className="text-[#8a8a8a]">Content not available.</p>
                     )}
                 </div>
+            
+                <section className="mt-8 border-t border-[#242424] pt-8">
+                    <div className="p-5 border border-[#242424] bg-[#161616] rounded flex flex-col gap-4">
+                        <div>
+                            <span className="text-[10px] font-mono uppercase tracking-widest text-[#8a8a8a]">
+                                Free 4-Page Sample
+                            </span>
+                            <h2 className="text-lg font-bold text-[#f5f2eb] mt-1">
+                                Fix Chrome &amp; nodriver Proxy Auth in 4 Pages (Free PDF)
+                            </h2>
+                            <p className="text-sm text-[#a3a3a3] mt-1 leading-relaxed">
+                                See why <code className="font-mono text-xs text-[#f2f2f2]">--proxy-server=http://user:pass@host:port</code> fails with <code className="font-mono text-xs text-[#f2f2f2]">ERR_NO_SUPPORTED_PROXIES</code> in modern Chrome, plus two tested fixes and three proxy leak checks.
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap gap-3">
+                            <a
+                                href={`https://haniniverse74.gumroad.com/l/nodriver-free-sample?ref=blog-${article.slug}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => {
+                                    (window as any).dataLayer = (window as any).dataLayer || [];
+                                    (window as any).dataLayer.push({ event: "cta_click", cta_type: "free_sample", source_page: `/blog/${article.slug}/` });
+                                }}
+                                className="px-4 py-2 text-xs font-semibold rounded bg-[#f5f2eb] text-[#090909] hover:bg-[#e2dfd7] transition-all inline-flex items-center gap-1.5"
+                            >
+                                Get the Free Sample
+                                <ArrowRight className="w-3.5 h-3.5" />
+                            </a>
+                            <button
+                                onClick={() => {
+                                    (window as any).dataLayer = (window as any).dataLayer || [];
+                                    (window as any).dataLayer.push({ event: "cta_click", cta_type: "book_cookbook", source_page: `/blog/${article.slug}/` });
+                                    router.push(`/books/cookbook?ref=blog-${article.slug}`);
+                                }}
+                                className="px-4 py-2 text-xs font-semibold rounded border border-[#242424] bg-[#111111] text-[#f2f2f2] hover:border-[#8a8a8a] transition-all"
+                            >
+                                Cookbook (30 Recipes · $29)
+                            </button>
+                            <button
+                                onClick={() => {
+                                    (window as any).dataLayer = (window as any).dataLayer || [];
+                                    (window as any).dataLayer.push({ event: "cta_click", cta_type: "book_playbook", source_page: `/blog/${article.slug}/` });
+                                    router.push(`/books/playbook?ref=blog-${article.slug}`);
+                                }}
+                                className="px-4 py-2 text-xs font-semibold rounded border border-[#242424] bg-[#111111] text-[#f2f2f2] hover:border-[#8a8a8a] transition-all"
+                            >
+                                Playbook (Architecture · $59)
+                            </button>
+                            <a
+                                href={`https://haniniverse74.gumroad.com/l/nodriver-bundle?ref=blog-${article.slug}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => {
+                                    (window as any).dataLayer = (window as any).dataLayer || [];
+                                    (window as any).dataLayer.push({ event: "cta_click", cta_type: "bundle", source_page: `/blog/${article.slug}/` });
+                                }}
+                                className="px-4 py-2 text-xs font-semibold rounded border border-[#242424] bg-[#111111] text-[#f2f2f2] hover:border-[#8a8a8a] transition-all"
+                            >
+                                Both Books Bundle ($69 · Save $19)
+                            </a>
+                        </div>
+                    </div>
+                </section>
             </div>
         </ConsoleShell>
     );
