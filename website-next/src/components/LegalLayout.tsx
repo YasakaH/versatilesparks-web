@@ -38,7 +38,7 @@ export default function LegalLayout({
                     <Link href="/privacy" className="hover:text-[#f2f2f2]">Privacy</Link>
                     <Link href="/terms" className="hover:text-[#f2f2f2]">Terms</Link>
                     <Link
-                        href="https://gum.co/python-browser-automation-cookbook"
+                        href="https://haniniverse74.gumroad.com/l/python-browser-automation-cookbook"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:text-[#f2f2f2]"

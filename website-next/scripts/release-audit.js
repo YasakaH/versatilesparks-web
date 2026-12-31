@@ -108,7 +108,7 @@ function audit() {
     db.books.forEach((b) => {
         const url = b.gumroad_url || '';
         must(
-            /^https:\/\/(gum\.co|gumroad\.com)\//.test(url),
+            /^https:\/\/(gum\.co|gumroad\.com|haniniverse74\.gumroad\.com)\//.test(url),
             `book ${b.id} has invalid gumroad_url: ${url}`
         );
     });

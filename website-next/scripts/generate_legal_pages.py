@@ -235,12 +235,12 @@ CALLBACK_BODY = """            <h2 className="text-lg font-bold text-[#f5f2eb] f
             <h2 className="text-lg font-bold text-[#f5f2eb] font-mono">Direct product pages</h2>
             <ul>
                 <li>
-                    <a href="https://gum.co/python-browser-automation-cookbook" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]" target="_blank" rel="noopener noreferrer">
+                    <a href="https://haniniverse74.gumroad.com/l/python-browser-automation-cookbook" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]" target="_blank" rel="noopener noreferrer">
                         Python Browser Automation Cookbook - $29
                     </a>
                 </li>
                 <li>
-                    <a href="https://gum.co/browser-automation-playbook" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]" target="_blank" rel="noopener noreferrer">
+                    <a href="https://haniniverse74.gumroad.com/l/browser-automation-playbook" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]" target="_blank" rel="noopener noreferrer">
                         Browser Automation Playbook - $59
                     </a>
                 </li>
