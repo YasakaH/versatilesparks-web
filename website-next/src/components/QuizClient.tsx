@@ -316,6 +316,10 @@ export default function QuizClient() {
                     <button type="button" onClick={start} className={btnPrimary + " mt-6"} data-testid="quiz-start">
                         Start the Skills Check
                     </button>
+                    <p className="text-sm text-[#8a8a8a] mt-6">
+                        Want to check your scraper setup instead of your knowledge?{" "}
+                        <a href="/health-check/" className="text-[#f5f2eb] underline hover:text-white">Try the Scraper Health Check</a>.
+                    </p>
                 </div>
             </div>
         );

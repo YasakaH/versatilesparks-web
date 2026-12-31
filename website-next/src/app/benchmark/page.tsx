@@ -160,6 +160,18 @@ export default async function BenchmarkPage() {
           </div>
         </section>
 
+        <section className="rounded-lg border border-[#242424] bg-[#111111] p-5 space-y-3">
+          <h2 className="text-sm font-mono uppercase tracking-wider text-[#f5f2eb]">
+            Check your own setup
+          </h2>
+          <p className="text-sm text-[#bdbdbd] leading-relaxed">
+            The benchmark compares tools in default configuration. Your own setup also depends on headless mode, proxies, sessions, concurrency and monitoring. The{" "}
+            <Link href="/health-check/" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]">Scraper Health Check</Link>
+            {" "}asks 7 questions and shows which of 9 common failure modes your setup is exposed to. To compare tools side by side, see the{" "}
+            <Link href="/compare/" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]">comparisons</Link>.
+          </p>
+        </section>
+
         <section className="rounded-lg border border-[#2e2c26] bg-[#141310] p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="space-y-1.5 max-w-2xl">
             <div className="text-[10px] font-mono uppercase tracking-widest text-[#8a8a8a]">
@@ -206,6 +218,7 @@ export default async function BenchmarkPage() {
         <div className="flex items-center gap-4">
           <Link href="/benchmark" className="hover:text-[#f2f2f2]">Benchmark</Link>
           <Link href="/quiz" className="hover:text-[#f2f2f2]">Skills Check</Link>
+                    <Link href="/health-check" className="hover:text-[#f2f2f2]">Health Check</Link>
           <Link href="/about" className="hover:text-[#f2f2f2]">About</Link>
           <Link href="/errata" className="hover:text-[#f2f2f2]">Errata</Link>
           <Link href="/privacy" className="hover:text-[#f2f2f2]">Privacy</Link>

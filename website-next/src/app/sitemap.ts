@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import db from "../db/knowledge-base.json";
+import { COMPARE_PAGES } from "../data/compare-pages";
 
 const SITE_URL = "https://versatilesparks.qzz.io";
 
@@ -51,6 +52,9 @@ function sitemapEntries(): MetadataRoute.Sitemap {
         ...recipeEntries,
         ...articleEntries,
         { url: `${SITE_URL}/quiz`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
+        { url: `${SITE_URL}/health-check`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
+        { url: `${SITE_URL}/compare`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
+        ...COMPARE_PAGES.map((p) => ({ url: `${SITE_URL}/compare/${p.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 })),
         { url: `${SITE_URL}/problems`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.6 },
         ...problemEntries,
         // Static legal / info pages (managed by scripts/generate_legal_pages.py)
