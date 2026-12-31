@@ -6,11 +6,11 @@ const SITE_URL = "https://versatilesparks.qzz.io";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Browser Engineering Knowledge System — Versatile Sparks",
+    default: "Python Browser Automation with nodriver: Cookbook & Playbook",
     template: "%s — Versatile Sparks",
   },
   description:
-    "An interactive database and dependency map for production-grade browser automation, anti-detection, and session recovery.",
+    "Python browser automation with nodriver: get the 66-page Cookbook with 30 recipes or the 395-page Playbook with 58 recipes and 5 case studies.",
   applicationName: "Versatile Sparks",
   authors: [{ name: "Versatile Sparks", url: SITE_URL }],
   creator: "Versatile Sparks",
@@ -31,16 +31,16 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Versatile Sparks",
-    title: "Browser Engineering Knowledge System — Versatile Sparks",
+    title: "Python Browser Automation with nodriver: Cookbook & Playbook",
     description:
-      "An interactive database and dependency map for production-grade browser automation, anti-detection, and session recovery.",
+      "Python browser automation with nodriver: get the 66-page Cookbook with 30 recipes or the 395-page Playbook with 58 recipes and 5 case studies.",
     locale: "en_US",
   },
   twitter: {
     card: "summary",
-    title: "Browser Engineering Knowledge System — Versatile Sparks",
+    title: "Python Browser Automation with nodriver: Cookbook & Playbook",
     description:
-      "An interactive database and dependency map for production-grade browser automation, anti-detection, and session recovery.",
+      "Python browser automation with nodriver: get the 66-page Cookbook with 30 recipes or the 395-page Playbook with 58 recipes and 5 case studies.",
   },
   robots: {
     index: true,

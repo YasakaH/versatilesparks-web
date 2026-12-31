@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import {
     Terminal,
     Search,
@@ -46,6 +47,7 @@ export default function ConsoleShell({
 }: ConsoleShellProps) {
     const [workspaceMode, setWorkspaceMode] = useState<"explore" | "study" | "reference">("explore");
     const [isFullscreen, setIsFullscreen] = useState(false);
+    const pathname = usePathname();
     const [isPaletteOpen, setIsPaletteOpen] = useState(false);
     const [bookmarks, setBookmarks] = useState<string[]>([]);
     const [recentlyViewed, setRecentlyViewed] = useState<string[]>([]);
@@ -348,6 +350,13 @@ export default function ConsoleShell({
                         <span>•</span>
                         <span>VER: v2.0.0</span>
                     </div>
+                    {pathname === "/" && (
+                        <div className="flex flex-wrap items-center gap-3">
+                            <a href="/books/cookbook/" className="hover:text-[#f2f2f2]">Cookbook</a>
+                            <a href="/books/playbook/" className="hover:text-[#f2f2f2]">Playbook</a>
+                            <a href="/blog/" className="hover:text-[#f2f2f2]">Blog</a>
+                        </div>
+                    )}
                     <div className="hidden sm:flex items-center gap-4">
                         <span>Recently Viewed:</span>
                         <div className="flex items-center gap-2">

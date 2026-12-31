@@ -4,6 +4,11 @@ import db from "../../../db/knowledge-base.json";
 import type { Book } from "../../../types/knowledge";
 import BookPageClient from "../../../components/BookPageClient";
 
+const bookMetaDescriptions: Record<string, string> = {
+    cookbook: "Python Browser Automation Cookbook: 66 pages with 30 practical nodriver recipes built on asynchronous Python, including shadow DOM and session persistence.",
+    playbook: "Browser Automation Playbook: 395 pages with 58 recipes and 5 case studies on production browser automation, browser pools, CDP interception and recovery.",
+};
+
 const SITE_URL = "https://versatilesparks.qzz.io";
 
 interface PageProps {
@@ -22,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const url = `${SITE_URL}/books/${slug}`;
     const recipeCount = db.recipes.filter((r) => r.book === slug).length;
     const title = `${book.title} — Book`;
-    const description = book.summary || `${book.title} — ${recipeCount} recipes in the browser engineering library.`;
+    const description = bookMetaDescriptions[slug] || book.summary || `${book.title} — ${recipeCount} recipes in the browser engineering library.`;
 
     return {
         title,
