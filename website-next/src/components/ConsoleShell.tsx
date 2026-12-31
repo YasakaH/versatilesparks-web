@@ -357,6 +357,8 @@ export default function ConsoleShell({
                             <a href="/blog/" className="hover:text-[#f2f2f2]">Blog</a>
                             <a href="/quiz/" className="hover:text-[#f2f2f2]">Skills Check</a>
                             <a href="/benchmark/" className="hover:text-[#f2f2f2]">Benchmark</a>
+                            <a href="/health-check/" className="hover:text-[#f2f2f2]">Health Check</a>
+                            <a href="/compare/" className="hover:text-[#f2f2f2]">Compare</a>
                         </div>
                     )}
                     <div className="hidden sm:flex items-center gap-4">

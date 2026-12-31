@@ -78,7 +78,8 @@ export default function LegalLayout({
                     <Link href="/about" className="hover:text-[#f2f2f2]">About</Link>
                     <Link href="/benchmark" className="hover:text-[#f2f2f2]">Benchmark</Link>
                     <Link href="/quiz" className="hover:text-[#f2f2f2]">Skills Check</Link>
-                    <Link href="/health-check" className="hover:text-[#f2f2f2]">Health Check</Link>
+                    <Link href="/health-check/" className="hover:text-[#f2f2f2]">Health Check</Link>
+                    <Link href="/compare/" className="hover:text-[#f2f2f2]">Compare</Link>
                     <Link href="/errata" className="hover:text-[#f2f2f2]">Errata</Link>
                     <Link href="/privacy" className="hover:text-[#f2f2f2]">Privacy</Link>
                     <Link href="/terms" className="hover:text-[#f2f2f2]">Terms</Link>
