@@ -30,6 +30,13 @@ export default function Page() {
                 the exact wording and the correction you would expect. Confirmed
                 errata appear on this page and are fixed in the next rolling update.
             </p>
+            <p>
+                You can also{" "}
+                <a href="https://github.com/YasakaH/nodriver-books-errata/issues/new?template=report-mistake.yml" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]">report a mistake on GitHub</a>.
+                The first valid report of each distinct error is credited by name in
+                the next edition and earns the other book free; see the{" "}
+                <a href="https://github.com/YasakaH/nodriver-books-errata/blob/main/BOUNTY.md" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]">find-a-mistake bounty rules</a>.
+            </p>
         </LegalLayout>
     );
 }
