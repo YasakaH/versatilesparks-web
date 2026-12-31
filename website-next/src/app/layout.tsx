@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import ReturningVisitorBanner from "../components/ReturningVisitorBanner";
 
 const SITE_URL = "https://versatilesparks.qzz.io";
 
@@ -103,6 +104,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
         {children}
+        <ReturningVisitorBanner />
       </body>
     </html>
   );

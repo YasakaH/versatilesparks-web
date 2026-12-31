@@ -67,6 +67,12 @@ export default function HealthCheckClient() {
         const modes = FAILURE_MODES.filter((m) => ids.has(m.id));
         const pb = modes.filter((m) => m.book === "playbook").length;
         setPhase("result");
+        try {
+            // Local flag only, so the returning-visitor strip can offer the free sample next time.
+            window.localStorage.setItem("vs-health-check-done", "1");
+        } catch {
+            // Storage blocked: nothing to remember.
+        }
         track("health_check_complete", {
             health_check_name: "scraper_health_check",
             exposed_count: modes.length,
@@ -95,7 +101,7 @@ export default function HealthCheckClient() {
                         <li>7 multiple-choice questions about your scraper setup: library, headless mode, proxies, blocks, sessions, concurrency and monitoring.</li>
                         <li>Your result names which of {TOTAL_MODES} common failure modes your setup is exposed to, and where each one is covered in the books.</li>
                         <li>It points to the recipes and chapters. It does not show the fixes.</li>
-                        <li>Runs entirely in your browser. No sign-up, no email, nothing is sent or stored.</li>
+                        <li>Runs entirely in your browser. No sign-up, no email, and your answers are not sent anywhere.</li>
                     </ul>
                     <button type="button" onClick={start} className={btnPrimary + " mt-6"} data-testid="health-start">
                         Start the health check
@@ -235,6 +241,28 @@ export default function HealthCheckClient() {
                         onClick={() => track("cta_click", { cta_type: "free_sample", source_page: SOURCE_PAGE })}
                     >
                         Get the free sample
+                    </a>
+                </div>
+            </section>
+
+            <section className="mt-6 border border-[#242424] bg-[#111111] rounded-lg p-6" aria-labelledby="email-list-heading" data-testid="health-email-step">
+                <h2 id="email-list-heading" className="text-lg font-bold text-[#f5f2eb]">
+                    Get your recipe list by email
+                </h2>
+                <p className="text-sm text-[#cfcfcf] mt-2">
+                    Optional. The free sample page asks for your email and sends you the 4-page sample recipe. Your result above stays on this page.
+                </p>
+                <div className="mt-4">
+                    <a
+                        href={SAMPLE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={btnSecondary}
+                        data-gumroad-link="sample"
+                        data-testid="health-email-list-cta"
+                        onClick={() => track("cta_click", { cta_type: "free_sample_email_list", source_page: SOURCE_PAGE })}
+                    >
+                        Get your recipe list by email
                     </a>
                 </div>
             </section>
