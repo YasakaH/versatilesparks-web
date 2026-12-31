@@ -59,6 +59,22 @@ export default function Page() {
                 <a href="/errata" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]">Errata</a>{" "}
                 page.
             </p>
+
+            <h2 className="text-lg font-bold text-[#f5f2eb] font-mono">More</h2>
+            <ul>
+                <li>
+                    <a href="/changelog/" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]">Book changelog</a>:
+                    version history for both books.
+                </li>
+                <li>
+                    <a href="/interview/" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]">Interview questions</a>:
+                    questions Yasaka Hanini is glad to answer in writing.
+                </li>
+                <li>
+                    <a href="/stories/" className="text-[#f5f2eb] underline hover:text-[#f2f2f2]">Reader stories</a>:
+                    share how you used an idea from one of the books.
+                </li>
+            </ul>
         </LegalLayout>
     );
 }
