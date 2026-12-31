@@ -123,7 +123,7 @@ export const FAILURE_MODES: FailureMode[] = [
         id: "proxy",
         name: "Proxy logins and IP changes mid-session",
         why: "Chrome doesn't take proxy logins the way curl does, and a login cookie that suddenly arrives from a different IP is a common reason sessions get challenged.",
-        where: "Cookbook Recipe 21: Reuse Authenticated Sessions / Playbook Chapter 10: Browser Reliability & Fingerprints (Recipe 39, Regional Configuration Testing)",
+        where: "Cookbook Recipe 4: Customize Browser Startup Options / Playbook Chapter 1: Browser Lifecycle & Infrastructure and Chapter 7: Stealth and Resilience",
         book: "playbook",
     },
     {
