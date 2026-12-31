@@ -95,7 +95,7 @@ export function legalMetadata(
     return {
         title,
         description,
-        alternates: { canonical: `${SITE_URL}${path}` },
+        alternates: { canonical: SITE_URL + (path.endsWith("/") ? path : path + "/") },
         openGraph: {
             title: `${title} — Versatile Sparks`,
             description,

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const recipe = db.recipes.find((r) => r.slug === slug) as Recipe | undefined;
     if (!recipe) return { title: "Recipe Not Found" };
 
-    const url = `${SITE_URL}/recipes/${slug}`;
+    const url = `${SITE_URL}/recipes/${slug}/`;
     const book = db.books.find((b) => b.id === recipe.book);
     const title = `${recipe.title} — Recipe`;
     const description = recipe.summary || `Recipe from ${book?.title || "the browser engineering library"}.`;

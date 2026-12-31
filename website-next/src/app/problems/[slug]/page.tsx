@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const problem = db.problems.find((p) => (p.slug || p.id) === slug);
     if (!problem) return { title: "Error Not Found" };
 
-    const url = `${SITE_URL}/problems/${slug}`;
+    const url = `${SITE_URL}/problems/${slug}/`;
     const title = `${problem.title} — Browser Automation Error`;
     const description = problem.description;
 

@@ -6,7 +6,7 @@ const SITE_URL = "https://versatilesparks.qzz.io";
 // Required for `output: export` static builds.
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+function sitemapEntries(): MetadataRoute.Sitemap {
     const now = new Date();
 
     const conceptEntries = db.concepts.map((c) => ({
@@ -59,4 +59,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${SITE_URL}/errata`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
         { url: `${SITE_URL}/callback`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     ];
+}
+export default function sitemap(): MetadataRoute.Sitemap {
+    // Match the final URLs served with trailingSlash enabled.
+    return sitemapEntries().map((entry) => ({
+        ...entry,
+        url: entry.url.endsWith("/") ? entry.url : entry.url + "/",
+    }));
 }

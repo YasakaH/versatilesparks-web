@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const article = db.articles.find((a) => (a.slug || a.id) === slug);
     if (!article) return { title: "Article Not Found" };
 
-    const url = `${SITE_URL}/blog/${slug}`;
+    const url = `${SITE_URL}/blog/${slug}/`;
     const title = `${article.title} — Browser Automation Guide`;
     const description = article.description;
 

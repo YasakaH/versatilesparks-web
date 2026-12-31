@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const concept = db.concepts.find((c) => (c.slug || c.id) === slug);
     if (!concept) return { title: "Concept Not Found" };
 
-    const url = `${SITE_URL}/concepts/${slug}`;
+    const url = `${SITE_URL}/concepts/${slug}/`;
     const title = `${concept.title} — Browser Engineering Concept`;
     const description = concept.summary;
 
