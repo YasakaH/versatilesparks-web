@@ -50,6 +50,7 @@ function sitemapEntries(): MetadataRoute.Sitemap {
         ...conceptEntries,
         ...recipeEntries,
         ...articleEntries,
+        { url: `${SITE_URL}/quiz`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
         { url: `${SITE_URL}/problems`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.6 },
         ...problemEntries,
         // Static legal / info pages (managed by scripts/generate_legal_pages.py)
