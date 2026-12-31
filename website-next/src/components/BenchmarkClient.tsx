@@ -86,6 +86,8 @@ export default function BenchmarkClient({ data }: { data: BenchmarkPayload }) {
         </div>
       </div>
 
+      <p className="text-sm text-[#9a9a9a]">Each tool is tested twice: with a visible browser window (headful) and in hidden headless mode. Same version, different launch mode.</p>
+
       <div className="overflow-x-auto rounded-lg border border-[#242424] bg-[#111111]">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
