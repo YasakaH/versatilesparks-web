@@ -76,6 +76,7 @@ export default function LegalLayout({
                 </div>
                 <div className="flex items-center gap-4">
                     <Link href="/about" className="hover:text-[#f2f2f2]">About</Link>
+                    <Link href="/benchmark" className="hover:text-[#f2f2f2]">Benchmark</Link>
                     <Link href="/quiz" className="hover:text-[#f2f2f2]">Skills Check</Link>
                     <Link href="/errata" className="hover:text-[#f2f2f2]">Errata</Link>
                     <Link href="/privacy" className="hover:text-[#f2f2f2]">Privacy</Link>

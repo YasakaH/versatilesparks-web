@@ -54,6 +54,7 @@ function sitemapEntries(): MetadataRoute.Sitemap {
         { url: `${SITE_URL}/problems`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.6 },
         ...problemEntries,
         // Static legal / info pages (managed by scripts/generate_legal_pages.py)
+        { url: `${SITE_URL}/benchmark`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
         { url: `${SITE_URL}/about`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
         { url: `${SITE_URL}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
         { url: `${SITE_URL}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },

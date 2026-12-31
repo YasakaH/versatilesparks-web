@@ -1,0 +1,1189 @@
+{
+  "schema_version": 1,
+  "run_date_utc": "2026-12-31T13:58:38Z",
+  "run_date": "2026-12-31",
+  "chrome_version": "157.0.8103.78",
+  "python_version": "3.13.5",
+  "os": "Linux 6.12.115+ (x86_64)",
+  "methodology": "Each tool is tested in default, out-of-the-box configuration with no custom stealth patches, proxies, or fingerprint spoofing. Headful runs execute under Xvfb (1920x1080x24) on Linux. Only public bot-detection test pages meant for this purpose are queried. On Sannysoft, hardware GPU checks (WebGL Vendor and WebGL Renderer / SwiftShader) are recorded in details but excluded from bot-signal pass/fail because virtualized Linux runners have no hardware GPU.",
+  "sites": [
+    {
+      "id": "sannysoft",
+      "name": "Sannysoft Bot Test",
+      "short_name": "Sannysoft",
+      "url": "https://bot.sannysoft.com/",
+      "what": "WebDriver, Chrome object, User-Agent, Plugins, Languages, Permissions, and legacy automation signals."
+    },
+    {
+      "id": "intoli",
+      "name": "Intoli Headless Test",
+      "short_name": "Intoli",
+      "url": "https://intoli.com/blog/not-possible-to-block-chrome-headless/chrome-headless-test.html",
+      "what": "6 classic headless Chrome checks (UA, WebDriver, Chrome, Permissions, Plugins, Languages)."
+    },
+    {
+      "id": "creepjs",
+      "name": "CreepJS Headless Check",
+      "short_name": "CreepJS",
+      "url": "https://abrahamjuliot.github.io/creepjs/",
+      "what": "Headless, like-headless, and stealth fingerprint detection percentages."
+    },
+    {
+      "id": "browserscan",
+      "name": "BrowserScan Bot Detection",
+      "short_name": "BrowserScan",
+      "url": "https://www.browserscan.net/bot-detection",
+      "what": "Overall Normal vs Robot verdict across WebDriver, User-Agent, CDP, and Navigator."
+    },
+    {
+      "id": "deviceinfo",
+      "name": "DeviceAndBrowserInfo",
+      "short_name": "DeviceInfo",
+      "url": "https://deviceandbrowserinfo.com/are_you_a_bot",
+      "what": "isBot boolean verdict plus 20+ client-side CDP, WebDriver, and fingerprint signals."
+    },
+    {
+      "id": "rebrowser",
+      "name": "Rebrowser Bot Detector",
+      "short_name": "Rebrowser",
+      "url": "https://bot-detector.rebrowser.net/",
+      "what": "Modern CDP Runtime.enable leak, navigator.webdriver, and automation runtime checks."
+    }
+  ],
+  "results": [
+    {
+      "id": "nodriver-headful",
+      "tool_id": "nodriver",
+      "name": "nodriver",
+      "version": "0.50.99",
+      "mode": "headful",
+      "config_note": "Default uc.start()",
+      "status": "ok",
+      "error": null,
+      "elapsed_s": 42.8,
+      "passed_count": 6,
+      "evaluated_count": 6,
+      "total_count": 6,
+      "score_pct": 100,
+      "checks": {
+        "sannysoft": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (55/57 rows; 0 bot flags)",
+          "details": {
+            "total_rows": 57,
+            "passed_rows": 55,
+            "failed_bot_checks": [],
+            "failed_all_checks": [
+              "WebGL Vendor",
+              "WebGL Renderer"
+            ]
+          }
+        },
+        "intoli": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (6/6)",
+          "details": {
+            "passed_rows": 6,
+            "total_rows": 6,
+            "failed": []
+          }
+        },
+        "creepjs": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (headless 0%, like-headless 44%, stealth 0%)",
+          "details": {
+            "headless_pct": 0,
+            "like_headless_pct": 44,
+            "stealth_pct": 0
+          }
+        },
+        "browserscan": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (Verdict: Normal)",
+          "details": {
+            "verdict": "Normal"
+          }
+        },
+        "deviceinfo": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (isBot: false)",
+          "details": {
+            "isBot": false,
+            "true_flags": []
+          }
+        },
+        "rebrowser": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (0 red, 0 yellow)",
+          "details": {
+            "red": [],
+            "yellow": [],
+            "green": [
+              "dummyFn",
+              "sourceUrlLeak",
+              "runtimeEnableLeak",
+              "navigatorWebdriver",
+              "viewport",
+              "pwInitScripts",
+              "platformMismatch",
+              "mobileEmulation",
+              "documentInterception",
+              "popupBlocking",
+              "ipcFloodingProtection",
+              "cdpBindingGlobals",
+              "libraryNames",
+              "userActivation",
+              "injectedFiles",
+              "screenshotStyle",
+              "headless",
+              "workerConsistency",
+              "nativeTampering",
+              "bypassCsp",
+              "useragent",
+              "storagePartitioning"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "nodriver-headless",
+      "tool_id": "nodriver",
+      "name": "nodriver",
+      "version": "0.50.99",
+      "mode": "headless",
+      "config_note": "Default uc.start()",
+      "status": "ok",
+      "error": null,
+      "elapsed_s": 41.8,
+      "passed_count": 0,
+      "evaluated_count": 6,
+      "total_count": 6,
+      "score_pct": 0,
+      "checks": {
+        "sannysoft": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (3 bot flags: User Agent (Old), HEADCHR_UA, CHR_MEMORY)",
+          "details": {
+            "total_rows": 57,
+            "passed_rows": 53,
+            "failed_bot_checks": [
+              "User Agent (Old)",
+              "HEADCHR_UA",
+              "CHR_MEMORY"
+            ],
+            "failed_all_checks": [
+              "User Agent (Old)",
+              "WebGL Renderer",
+              "HEADCHR_UA",
+              "CHR_MEMORY"
+            ]
+          }
+        },
+        "intoli": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (5/6; failed: User Agent (Old))",
+          "details": {
+            "passed_rows": 5,
+            "total_rows": 6,
+            "failed": [
+              "User Agent (Old)"
+            ]
+          }
+        },
+        "creepjs": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (headless 67%, like-headless 50%, stealth 0%)",
+          "details": {
+            "headless_pct": 67,
+            "like_headless_pct": 50,
+            "stealth_pct": 0
+          }
+        },
+        "browserscan": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (Verdict: Robot)",
+          "details": {
+            "verdict": "Robot"
+          }
+        },
+        "deviceinfo": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (isBot: true; hasBotUserAgent, hasSuspiciousWeakSignals)",
+          "details": {
+            "isBot": true,
+            "true_flags": [
+              "hasBotUserAgent",
+              "hasSuspiciousWeakSignals"
+            ]
+          }
+        },
+        "rebrowser": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (1 red: headless)",
+          "details": {
+            "red": [
+              "headless"
+            ],
+            "yellow": [],
+            "green": [
+              "dummyFn",
+              "sourceUrlLeak",
+              "runtimeEnableLeak",
+              "navigatorWebdriver",
+              "viewport",
+              "pwInitScripts",
+              "platformMismatch",
+              "mobileEmulation",
+              "documentInterception",
+              "popupBlocking",
+              "ipcFloodingProtection",
+              "cdpBindingGlobals",
+              "libraryNames",
+              "userActivation",
+              "injectedFiles",
+              "screenshotStyle",
+              "workerConsistency",
+              "nativeTampering",
+              "bypassCsp",
+              "useragent",
+              "storagePartitioning"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "playwright-headful",
+      "tool_id": "playwright",
+      "name": "Playwright (Chromium)",
+      "version": "1.66.1",
+      "mode": "headful",
+      "config_note": "Default p.chromium.launch()",
+      "status": "ok",
+      "error": null,
+      "elapsed_s": 51,
+      "passed_count": 0,
+      "evaluated_count": 6,
+      "total_count": 6,
+      "score_pct": 0,
+      "checks": {
+        "sannysoft": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (1 bot flags: WebDriver (New))",
+          "details": {
+            "total_rows": 57,
+            "passed_rows": 55,
+            "failed_bot_checks": [
+              "WebDriver (New)"
+            ],
+            "failed_all_checks": [
+              "WebDriver (New)",
+              "WebGL Renderer"
+            ]
+          }
+        },
+        "intoli": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (5/6; failed: WebDriver (New))",
+          "details": {
+            "passed_rows": 5,
+            "total_rows": 6,
+            "failed": [
+              "WebDriver (New)"
+            ]
+          }
+        },
+        "creepjs": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (headless 33%, like-headless 50%, stealth 0%)",
+          "details": {
+            "headless_pct": 33,
+            "like_headless_pct": 50,
+            "stealth_pct": 0
+          }
+        },
+        "browserscan": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (Verdict: Robot)",
+          "details": {
+            "verdict": "Robot"
+          }
+        },
+        "deviceinfo": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (isBot: true; hasWebdriverTrue, hasWebdriverInFrameTrue, hasInconsistentTimingResolution)",
+          "details": {
+            "isBot": true,
+            "true_flags": [
+              "hasWebdriverTrue",
+              "hasWebdriverInFrameTrue",
+              "hasInconsistentTimingResolution",
+              "isAutomatedWithCDP",
+              "isAutomatedWithCDPInWebWorker",
+              "hasSuspiciousWeakSignals"
+            ]
+          }
+        },
+        "rebrowser": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (7 red: sourceUrlLeak, runtimeEnableLeak, navigatorWebdriver)",
+          "details": {
+            "red": [
+              "sourceUrlLeak",
+              "runtimeEnableLeak",
+              "navigatorWebdriver",
+              "ipcFloodingProtection",
+              "libraryNames",
+              "useragent",
+              "storagePartitioning"
+            ],
+            "yellow": [
+              "viewport",
+              "popupBlocking",
+              "headless"
+            ],
+            "green": [
+              "dummyFn",
+              "pwInitScripts",
+              "platformMismatch",
+              "mobileEmulation",
+              "documentInterception",
+              "cdpBindingGlobals",
+              "userActivation",
+              "injectedFiles",
+              "screenshotStyle",
+              "workerConsistency",
+              "nativeTampering",
+              "bypassCsp"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "playwright-headless",
+      "tool_id": "playwright",
+      "name": "Playwright (Chromium)",
+      "version": "1.66.1",
+      "mode": "headless",
+      "config_note": "Default p.chromium.launch()",
+      "status": "ok",
+      "error": null,
+      "elapsed_s": 51.6,
+      "passed_count": 0,
+      "evaluated_count": 6,
+      "total_count": 6,
+      "score_pct": 0,
+      "checks": {
+        "sannysoft": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (11 bot flags: User Agent (Old), WebDriver (New), Chrome (New))",
+          "details": {
+            "total_rows": 57,
+            "passed_rows": 45,
+            "failed_bot_checks": [
+              "User Agent (Old)",
+              "WebDriver (New)",
+              "Chrome (New)",
+              "Permissions (New)",
+              "Plugins Length (Old)",
+              "Plugins is of type PluginArray",
+              "HEADCHR_UA",
+              "HEADCHR_CHROME_OBJ",
+              "HEADCHR_PERMISSIONS",
+              "HEADCHR_IFRAME",
+              "CHR_MEMORY"
+            ],
+            "failed_all_checks": [
+              "User Agent (Old)",
+              "WebDriver (New)",
+              "Chrome (New)",
+              "Permissions (New)",
+              "Plugins Length (Old)",
+              "Plugins is of type PluginArray",
+              "WebGL Renderer",
+              "HEADCHR_UA",
+              "HEADCHR_CHROME_OBJ",
+              "HEADCHR_PERMISSIONS",
+              "HEADCHR_IFRAME",
+              "CHR_MEMORY"
+            ]
+          }
+        },
+        "intoli": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (1/6; failed: User Agent (Old), WebDriver (New), Chrome (New))",
+          "details": {
+            "passed_rows": 1,
+            "total_rows": 6,
+            "failed": [
+              "User Agent (Old)",
+              "WebDriver (New)",
+              "Chrome (New)",
+              "Permissions (New)",
+              "Plugins Length (Old)"
+            ]
+          }
+        },
+        "creepjs": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (headless 100%, like-headless 94%, stealth 0%)",
+          "details": {
+            "headless_pct": 100,
+            "like_headless_pct": 94,
+            "stealth_pct": 0
+          }
+        },
+        "browserscan": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (Verdict: Robot)",
+          "details": {
+            "verdict": "Robot"
+          }
+        },
+        "deviceinfo": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (isBot: true; hasBotUserAgent, hasWebdriverTrue, hasWebdriverInFrameTrue)",
+          "details": {
+            "isBot": true,
+            "true_flags": [
+              "hasBotUserAgent",
+              "hasWebdriverTrue",
+              "hasWebdriverInFrameTrue",
+              "hasInconsistentTimingResolution",
+              "isAutomatedWithCDP",
+              "isAutomatedWithCDPInWebWorker",
+              "hasSuspiciousWeakSignals"
+            ]
+          }
+        },
+        "rebrowser": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (8 red: sourceUrlLeak, runtimeEnableLeak, navigatorWebdriver)",
+          "details": {
+            "red": [
+              "sourceUrlLeak",
+              "runtimeEnableLeak",
+              "navigatorWebdriver",
+              "ipcFloodingProtection",
+              "libraryNames",
+              "useragent",
+              "headless",
+              "storagePartitioning"
+            ],
+            "yellow": [
+              "viewport",
+              "popupBlocking"
+            ],
+            "green": [
+              "dummyFn",
+              "pwInitScripts",
+              "platformMismatch",
+              "mobileEmulation",
+              "documentInterception",
+              "cdpBindingGlobals",
+              "userActivation",
+              "injectedFiles",
+              "screenshotStyle",
+              "workerConsistency",
+              "nativeTampering",
+              "bypassCsp"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "selenium-headful",
+      "tool_id": "selenium",
+      "name": "Selenium (ChromeDriver)",
+      "version": "4.55.0",
+      "mode": "headful",
+      "config_note": "Default webdriver.Chrome()",
+      "status": "ok",
+      "error": null,
+      "elapsed_s": 49.7,
+      "passed_count": 0,
+      "evaluated_count": 6,
+      "total_count": 6,
+      "score_pct": 0,
+      "checks": {
+        "sannysoft": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (1 bot flags: WebDriver (New))",
+          "details": {
+            "total_rows": 57,
+            "passed_rows": 54,
+            "failed_bot_checks": [
+              "WebDriver (New)"
+            ],
+            "failed_all_checks": [
+              "WebDriver (New)",
+              "WebGL Vendor",
+              "WebGL Renderer"
+            ]
+          }
+        },
+        "intoli": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (5/6; failed: WebDriver (New))",
+          "details": {
+            "passed_rows": 5,
+            "total_rows": 6,
+            "failed": [
+              "WebDriver (New)"
+            ]
+          }
+        },
+        "creepjs": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (headless 33%, like-headless 44%, stealth 0%)",
+          "details": {
+            "headless_pct": 33,
+            "like_headless_pct": 44,
+            "stealth_pct": 0
+          }
+        },
+        "browserscan": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (Verdict: Robot)",
+          "details": {
+            "verdict": "Robot"
+          }
+        },
+        "deviceinfo": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (isBot: true; hasWebdriverTrue, hasWebdriverInFrameTrue, isSeleniumChromeDefault)",
+          "details": {
+            "isBot": true,
+            "true_flags": [
+              "hasWebdriverTrue",
+              "hasWebdriverInFrameTrue",
+              "isSeleniumChromeDefault",
+              "hasInconsistentTimingResolution",
+              "isAutomatedWithCDP"
+            ]
+          }
+        },
+        "rebrowser": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (2 red: runtimeEnableLeak, navigatorWebdriver)",
+          "details": {
+            "red": [
+              "runtimeEnableLeak",
+              "navigatorWebdriver"
+            ],
+            "yellow": [
+              "popupBlocking"
+            ],
+            "green": [
+              "dummyFn",
+              "sourceUrlLeak",
+              "viewport",
+              "pwInitScripts",
+              "platformMismatch",
+              "mobileEmulation",
+              "documentInterception",
+              "ipcFloodingProtection",
+              "cdpBindingGlobals",
+              "libraryNames",
+              "userActivation",
+              "injectedFiles",
+              "screenshotStyle",
+              "headless",
+              "workerConsistency",
+              "nativeTampering",
+              "bypassCsp",
+              "useragent",
+              "storagePartitioning"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "selenium-headless",
+      "tool_id": "selenium",
+      "name": "Selenium (ChromeDriver)",
+      "version": "4.55.0",
+      "mode": "headless",
+      "config_note": "Default webdriver.Chrome()",
+      "status": "ok",
+      "error": null,
+      "elapsed_s": 52.4,
+      "passed_count": 0,
+      "evaluated_count": 6,
+      "total_count": 6,
+      "score_pct": 0,
+      "checks": {
+        "sannysoft": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (4 bot flags: User Agent (Old), WebDriver (New), HEADCHR_UA)",
+          "details": {
+            "total_rows": 57,
+            "passed_rows": 52,
+            "failed_bot_checks": [
+              "User Agent (Old)",
+              "WebDriver (New)",
+              "HEADCHR_UA",
+              "CHR_MEMORY"
+            ],
+            "failed_all_checks": [
+              "User Agent (Old)",
+              "WebDriver (New)",
+              "WebGL Renderer",
+              "HEADCHR_UA",
+              "CHR_MEMORY"
+            ]
+          }
+        },
+        "intoli": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (4/6; failed: User Agent (Old), WebDriver (New))",
+          "details": {
+            "passed_rows": 4,
+            "total_rows": 6,
+            "failed": [
+              "User Agent (Old)",
+              "WebDriver (New)"
+            ]
+          }
+        },
+        "creepjs": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (headless 100%, like-headless 50%, stealth 0%)",
+          "details": {
+            "headless_pct": 100,
+            "like_headless_pct": 50,
+            "stealth_pct": 0
+          }
+        },
+        "browserscan": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (Verdict: Robot)",
+          "details": {
+            "verdict": "Robot"
+          }
+        },
+        "deviceinfo": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (isBot: true; hasBotUserAgent, hasWebdriverTrue, hasWebdriverInFrameTrue)",
+          "details": {
+            "isBot": true,
+            "true_flags": [
+              "hasBotUserAgent",
+              "hasWebdriverTrue",
+              "hasWebdriverInFrameTrue",
+              "isSeleniumChromeDefault",
+              "isAutomatedWithCDP",
+              "hasSuspiciousWeakSignals"
+            ]
+          }
+        },
+        "rebrowser": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (3 red: runtimeEnableLeak, navigatorWebdriver, headless)",
+          "details": {
+            "red": [
+              "runtimeEnableLeak",
+              "navigatorWebdriver",
+              "headless"
+            ],
+            "yellow": [
+              "popupBlocking"
+            ],
+            "green": [
+              "dummyFn",
+              "sourceUrlLeak",
+              "viewport",
+              "pwInitScripts",
+              "platformMismatch",
+              "mobileEmulation",
+              "documentInterception",
+              "ipcFloodingProtection",
+              "cdpBindingGlobals",
+              "libraryNames",
+              "userActivation",
+              "injectedFiles",
+              "screenshotStyle",
+              "workerConsistency",
+              "nativeTampering",
+              "bypassCsp",
+              "useragent",
+              "storagePartitioning"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "undetected-chromedriver-headful",
+      "tool_id": "undetected-chromedriver",
+      "name": "undetected-chromedriver",
+      "version": "3.5.5",
+      "mode": "headful",
+      "config_note": "Default uc.Chrome()",
+      "status": "ok",
+      "error": null,
+      "elapsed_s": 50.8,
+      "passed_count": 4,
+      "evaluated_count": 6,
+      "total_count": 6,
+      "score_pct": 67,
+      "checks": {
+        "sannysoft": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (55/57 rows; 0 bot flags)",
+          "details": {
+            "total_rows": 57,
+            "passed_rows": 55,
+            "failed_bot_checks": [],
+            "failed_all_checks": [
+              "WebGL Vendor",
+              "WebGL Renderer"
+            ]
+          }
+        },
+        "intoli": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (6/6)",
+          "details": {
+            "passed_rows": 6,
+            "total_rows": 6,
+            "failed": []
+          }
+        },
+        "creepjs": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (headless 0%, like-headless 44%, stealth 0%)",
+          "details": {
+            "headless_pct": 0,
+            "like_headless_pct": 44,
+            "stealth_pct": 0
+          }
+        },
+        "browserscan": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (Verdict: Normal)",
+          "details": {
+            "verdict": "Normal"
+          }
+        },
+        "deviceinfo": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (isBot: true; hasInconsistentTimingResolution, isAutomatedWithCDP)",
+          "details": {
+            "isBot": true,
+            "true_flags": [
+              "hasInconsistentTimingResolution",
+              "isAutomatedWithCDP"
+            ]
+          }
+        },
+        "rebrowser": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (1 red: runtimeEnableLeak)",
+          "details": {
+            "red": [
+              "runtimeEnableLeak"
+            ],
+            "yellow": [],
+            "green": [
+              "dummyFn",
+              "sourceUrlLeak",
+              "navigatorWebdriver",
+              "viewport",
+              "pwInitScripts",
+              "platformMismatch",
+              "mobileEmulation",
+              "documentInterception",
+              "popupBlocking",
+              "ipcFloodingProtection",
+              "cdpBindingGlobals",
+              "libraryNames",
+              "userActivation",
+              "injectedFiles",
+              "screenshotStyle",
+              "headless",
+              "workerConsistency",
+              "nativeTampering",
+              "bypassCsp",
+              "useragent",
+              "storagePartitioning"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "undetected-chromedriver-headless",
+      "tool_id": "undetected-chromedriver",
+      "name": "undetected-chromedriver",
+      "version": "3.5.5",
+      "mode": "headless",
+      "config_note": "Default uc.Chrome()",
+      "status": "ok",
+      "error": null,
+      "elapsed_s": 50.7,
+      "passed_count": 0,
+      "evaluated_count": 6,
+      "total_count": 6,
+      "score_pct": 0,
+      "checks": {
+        "sannysoft": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (3 bot flags: User Agent (Old), HEADCHR_UA, CHR_MEMORY)",
+          "details": {
+            "total_rows": 57,
+            "passed_rows": 53,
+            "failed_bot_checks": [
+              "User Agent (Old)",
+              "HEADCHR_UA",
+              "CHR_MEMORY"
+            ],
+            "failed_all_checks": [
+              "User Agent (Old)",
+              "WebGL Renderer",
+              "HEADCHR_UA",
+              "CHR_MEMORY"
+            ]
+          }
+        },
+        "intoli": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (5/6; failed: User Agent (Old))",
+          "details": {
+            "passed_rows": 5,
+            "total_rows": 6,
+            "failed": [
+              "User Agent (Old)"
+            ]
+          }
+        },
+        "creepjs": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (headless 67%, like-headless 50%, stealth 0%)",
+          "details": {
+            "headless_pct": 67,
+            "like_headless_pct": 50,
+            "stealth_pct": 0
+          }
+        },
+        "browserscan": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (Verdict: Robot)",
+          "details": {
+            "verdict": "Robot"
+          }
+        },
+        "deviceinfo": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (isBot: true; hasBotUserAgent, hasInconsistentTimingResolution, isAutomatedWithCDP)",
+          "details": {
+            "isBot": true,
+            "true_flags": [
+              "hasBotUserAgent",
+              "hasInconsistentTimingResolution",
+              "isAutomatedWithCDP",
+              "hasSuspiciousWeakSignals"
+            ]
+          }
+        },
+        "rebrowser": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (2 red: runtimeEnableLeak, headless)",
+          "details": {
+            "red": [
+              "runtimeEnableLeak",
+              "headless"
+            ],
+            "yellow": [],
+            "green": [
+              "dummyFn",
+              "sourceUrlLeak",
+              "navigatorWebdriver",
+              "viewport",
+              "pwInitScripts",
+              "platformMismatch",
+              "mobileEmulation",
+              "documentInterception",
+              "popupBlocking",
+              "ipcFloodingProtection",
+              "cdpBindingGlobals",
+              "libraryNames",
+              "userActivation",
+              "injectedFiles",
+              "screenshotStyle",
+              "workerConsistency",
+              "nativeTampering",
+              "bypassCsp",
+              "useragent",
+              "storagePartitioning"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "seleniumbase-uc-headful",
+      "tool_id": "seleniumbase-uc",
+      "name": "SeleniumBase (UC mode)",
+      "version": "4.60.5",
+      "mode": "headful",
+      "config_note": "Default Driver(uc=True)",
+      "status": "ok",
+      "error": null,
+      "elapsed_s": 56.9,
+      "passed_count": 3,
+      "evaluated_count": 6,
+      "total_count": 6,
+      "score_pct": 50,
+      "checks": {
+        "sannysoft": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (55/57 rows; 0 bot flags)",
+          "details": {
+            "total_rows": 57,
+            "passed_rows": 55,
+            "failed_bot_checks": [],
+            "failed_all_checks": [
+              "WebGL Vendor",
+              "WebGL Renderer"
+            ]
+          }
+        },
+        "intoli": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (6/6)",
+          "details": {
+            "passed_rows": 6,
+            "total_rows": 6,
+            "failed": []
+          }
+        },
+        "creepjs": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (headless 0%, like-headless 50%, stealth 0%)",
+          "details": {
+            "headless_pct": 0,
+            "like_headless_pct": 50,
+            "stealth_pct": 0
+          }
+        },
+        "browserscan": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (Verdict: Normal)",
+          "details": {
+            "verdict": "Normal"
+          }
+        },
+        "deviceinfo": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (isBot: true; hasInconsistentTimingResolution, isAutomatedWithCDP)",
+          "details": {
+            "isBot": true,
+            "true_flags": [
+              "hasInconsistentTimingResolution",
+              "isAutomatedWithCDP"
+            ]
+          }
+        },
+        "rebrowser": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (1 red: runtimeEnableLeak)",
+          "details": {
+            "red": [
+              "runtimeEnableLeak"
+            ],
+            "yellow": [
+              "popupBlocking"
+            ],
+            "green": [
+              "dummyFn",
+              "sourceUrlLeak",
+              "navigatorWebdriver",
+              "viewport",
+              "pwInitScripts",
+              "platformMismatch",
+              "mobileEmulation",
+              "documentInterception",
+              "ipcFloodingProtection",
+              "cdpBindingGlobals",
+              "libraryNames",
+              "userActivation",
+              "injectedFiles",
+              "screenshotStyle",
+              "headless",
+              "workerConsistency",
+              "nativeTampering",
+              "bypassCsp",
+              "useragent",
+              "storagePartitioning"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "seleniumbase-uc-headless",
+      "tool_id": "seleniumbase-uc",
+      "name": "SeleniumBase (UC mode)",
+      "version": "4.60.5",
+      "mode": "headless",
+      "config_note": "Default Driver(uc=True)",
+      "status": "ok",
+      "error": null,
+      "elapsed_s": 55.4,
+      "passed_count": 3,
+      "evaluated_count": 6,
+      "total_count": 6,
+      "score_pct": 50,
+      "checks": {
+        "sannysoft": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (56/57 rows; 0 bot flags)",
+          "details": {
+            "total_rows": 57,
+            "passed_rows": 56,
+            "failed_bot_checks": [],
+            "failed_all_checks": [
+              "WebGL Renderer"
+            ]
+          }
+        },
+        "intoli": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (6/6)",
+          "details": {
+            "passed_rows": 6,
+            "total_rows": 6,
+            "failed": []
+          }
+        },
+        "creepjs": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (headless 0%, like-headless 56%, stealth 0%)",
+          "details": {
+            "headless_pct": 0,
+            "like_headless_pct": 56,
+            "stealth_pct": 0
+          }
+        },
+        "browserscan": {
+          "status": "pass",
+          "passed": true,
+          "summary": "Pass (Verdict: Normal)",
+          "details": {
+            "verdict": "Normal"
+          }
+        },
+        "deviceinfo": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (isBot: true; hasInconsistentTimingResolution, isAutomatedWithCDP, hasSuspiciousWeakSignals)",
+          "details": {
+            "isBot": true,
+            "true_flags": [
+              "hasInconsistentTimingResolution",
+              "isAutomatedWithCDP",
+              "hasSuspiciousWeakSignals"
+            ]
+          }
+        },
+        "rebrowser": {
+          "status": "fail",
+          "passed": false,
+          "summary": "Fail (1 red: runtimeEnableLeak)",
+          "details": {
+            "red": [
+              "runtimeEnableLeak"
+            ],
+            "yellow": [
+              "popupBlocking",
+              "useragent",
+              "headless"
+            ],
+            "green": [
+              "dummyFn",
+              "sourceUrlLeak",
+              "navigatorWebdriver",
+              "viewport",
+              "pwInitScripts",
+              "platformMismatch",
+              "mobileEmulation",
+              "documentInterception",
+              "ipcFloodingProtection",
+              "cdpBindingGlobals",
+              "libraryNames",
+              "userActivation",
+              "injectedFiles",
+              "screenshotStyle",
+              "workerConsistency",
+              "nativeTampering",
+              "bypassCsp",
+              "storagePartitioning"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
