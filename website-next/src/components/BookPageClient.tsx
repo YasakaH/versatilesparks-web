@@ -109,6 +109,8 @@ export default function BookPageClient({ bookId }: BookPageClientProps) {
                             href={gumroadUrlWithRef(productUrl(bookId, book.gumroad_url), refSlug || `site-${bookId}`)}
                             target="_blank"
                             rel="noopener noreferrer"
+                            data-cta-type={`book_${bookId}`}
+                            data-source-page={`/books/${bookId}/`}
                             className="py-3 px-8 text-sm rounded bg-[#f5f2eb] text-[#090909] font-bold hover:bg-[#e8e4db] transition-all flex items-center gap-2"
                         >
                             <span>Acquire Handbook</span>

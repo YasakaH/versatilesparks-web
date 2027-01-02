@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ReturningVisitorBanner from "../components/ReturningVisitorBanner";
+import CtaClickTracker from "../components/CtaClickTracker";
 
 const SITE_URL = "https://versatilesparks.qzz.io";
 
@@ -110,6 +111,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         {children}
         <ReturningVisitorBanner />
+        <CtaClickTracker />
       </body>
     </html>
   );

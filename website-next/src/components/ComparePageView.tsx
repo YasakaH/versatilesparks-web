@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import type { CompareContent } from "../data/compare-pages";
-import CtaClickTracker from "./CtaClickTracker";
 
 const BOOK_URLS = {
     cookbook: "https://haniniverse74.gumroad.com/l/python-browser-automation-cookbook",
@@ -24,7 +23,6 @@ export default function ComparePageView({ page }: { page: CompareContent }) {
     return (
         <div className="min-h-screen flex flex-col bg-[#090909] text-[#f2f2f2] font-sans">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-            <CtaClickTracker />
             <header className="border-b border-[#242424] bg-[#0c0c0c] px-6 py-4 flex items-center justify-between select-none">
                 <Link
                     href="/"
