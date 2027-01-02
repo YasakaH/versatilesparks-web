@@ -7,16 +7,21 @@ const SITE_URL = "https://versatilesparks.qzz.io";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Python Browser Automation with nodriver: Cookbook & Playbook",
+    default: "Python Web Scraping & Browser Automation with nodriver — Cookbook & Playbook",
     template: "%s — Versatile Sparks",
   },
   description:
-    "Python browser automation with nodriver: get the 66-page Cookbook with 30 recipes or the 395-page Playbook with 58 recipes and 5 case studies.",
+    "Python web scraping and browser automation with nodriver—an ethical alternative to Selenium, Playwright, and undetected-chromedriver. Free proxy sample, 88 tested recipes, and pip install selenium-to-nodriver.",
   applicationName: "Versatile Sparks",
   authors: [{ name: "Versatile Sparks", url: SITE_URL }],
   creator: "Versatile Sparks",
   publisher: "Versatile Sparks",
   keywords: [
+    "python web scraping",
+    "selenium python",
+    "playwright python",
+    "undetected chromedriver alternative",
+    "nodriver",
     "browser automation",
     "anti-detection",
     "session recovery",
@@ -32,16 +37,16 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Versatile Sparks",
-    title: "Python Browser Automation with nodriver: Cookbook & Playbook",
+    title: "Python Web Scraping & Browser Automation with nodriver — Cookbook & Playbook",
     description:
-      "Python browser automation with nodriver: get the 66-page Cookbook with 30 recipes or the 395-page Playbook with 58 recipes and 5 case studies.",
+      "Python web scraping and browser automation with nodriver—an ethical alternative to Selenium, Playwright, and undetected-chromedriver. Free proxy sample, 88 tested recipes, and pip install selenium-to-nodriver.",
     locale: "en_US",
   },
   twitter: {
     card: "summary",
-    title: "Python Browser Automation with nodriver: Cookbook & Playbook",
+    title: "Python Web Scraping & Browser Automation with nodriver — Cookbook & Playbook",
     description:
-      "Python browser automation with nodriver: get the 66-page Cookbook with 30 recipes or the 395-page Playbook with 58 recipes and 5 case studies.",
+      "Python web scraping and browser automation with nodriver—an ethical alternative to Selenium, Playwright, and undetected-chromedriver. Free proxy sample, 88 tested recipes, and pip install selenium-to-nodriver.",
   },
   robots: {
     index: true,

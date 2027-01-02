@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Bookmark, BookOpen, Bug, ArrowRight, ChevronRight, Code2 } from "lucide-react";
 
 import ConsoleShell from "./ConsoleShell";
@@ -130,6 +131,30 @@ export default function ConceptPageClient({ conceptId }: ConceptPageClientProps)
 
                     <section id="section-overview">
                         <p className="text-lg text-[#f2f2f2] leading-relaxed max-w-3xl font-sans font-light">{currentConcept.summary}</p>
+
+                    <div className="p-3.5 border border-[#242424] bg-[#111111] rounded flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+                        <span className="text-[#a3a3a3]">
+                            Want working code for this? Grab the free 4-page proxy sample or run <code className="font-mono text-[#f2f2f2]">pip install selenium-to-nodriver</code>.
+                        </span>
+                        <div className="flex flex-wrap gap-2 shrink-0">
+                            <a
+                                href={`https://haniniverse74.gumroad.com/l/nodriver-free-sample?ref=concept-top-${conceptId}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-cta-type="free_sample"
+                                data-source-page={`/concepts/${conceptId}/`}
+                                className="px-3 py-1.5 font-semibold rounded bg-[#f5f2eb] text-[#090909] hover:bg-[#e2dfd7] transition-all"
+                            >
+                                Free Sample
+                            </a>
+                            <Link href="/books/cookbook/" className="px-3 py-1.5 rounded border border-[#242424] bg-[#161616] text-[#f2f2f2] hover:border-[#8a8a8a] transition-all">
+                                Cookbook
+                            </Link>
+                            <Link href="/books/playbook/" className="px-3 py-1.5 rounded border border-[#242424] bg-[#161616] text-[#f2f2f2] hover:border-[#8a8a8a] transition-all">
+                                Playbook
+                            </Link>
+                        </div>
+                    </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                             <div className="p-4 border border-[#242424] rounded bg-[#111111]">
                                 <h5 className="text-xs font-mono uppercase text-[#8a8a8a] mb-2 font-bold">Dependency Path</h5>

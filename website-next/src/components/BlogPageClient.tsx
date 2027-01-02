@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import ConsoleShell from "./ConsoleShell";
 import ContentBody from "./ContentBody";
@@ -128,26 +129,34 @@ export default function BlogPageClient({ article, concepts }: BlogPageClientProp
                                 Get the Free Sample
                                 <ArrowRight className="w-3.5 h-3.5" />
                             </a>
-                            <button
+                            <Link
+                                href={`/books/cookbook/?ref=blog-${article.slug}`}
                                 onClick={() => {
                                     (window as any).dataLayer = (window as any).dataLayer || [];
                                     (window as any).dataLayer.push({ event: "cta_click", cta_type: "book_cookbook", source_page: `/blog/${article.slug}/` });
-                                    router.push(`/books/cookbook?ref=blog-${article.slug}`);
                                 }}
                                 className="px-4 py-2 text-xs font-semibold rounded border border-[#242424] bg-[#111111] text-[#f2f2f2] hover:border-[#8a8a8a] transition-all"
                             >
                                 Cookbook (30 Recipes · $29)
-                            </button>
-                            <button
+                            </Link>
+                            <Link
+                                href={`/books/playbook/?ref=blog-${article.slug}`}
                                 onClick={() => {
                                     (window as any).dataLayer = (window as any).dataLayer || [];
                                     (window as any).dataLayer.push({ event: "cta_click", cta_type: "book_playbook", source_page: `/blog/${article.slug}/` });
-                                    router.push(`/books/playbook?ref=blog-${article.slug}`);
                                 }}
                                 className="px-4 py-2 text-xs font-semibold rounded border border-[#242424] bg-[#111111] text-[#f2f2f2] hover:border-[#8a8a8a] transition-all"
                             >
                                 Playbook (Architecture · $59)
-                            </button>
+                            </Link>
+                            <a
+                                href="https://pypi.org/project/selenium-to-nodriver/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-4 py-2 text-xs font-mono rounded border border-[#242424] bg-[#111111] text-[#a3a3a3] hover:text-[#f2f2f2] hover:border-[#8a8a8a] transition-all"
+                            >
+                                pip install selenium-to-nodriver
+                            </a>
                             <a
                                 href={`https://haniniverse74.gumroad.com/l/nodriver-bundle?ref=blog-${article.slug}`}
                                 target="_blank"

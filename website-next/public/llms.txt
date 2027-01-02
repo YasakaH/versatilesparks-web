@@ -1,13 +1,23 @@
 # Versatile Sparks
 
-> Versatile Sparks publishes practical guides on Python browser automation with nodriver, covering production proxy handling, session persistence, and anti-detection patterns.
+> Versatile Sparks publishes practical guides on Python web scraping and browser automation with nodriver, covering production proxy handling, session persistence, and anti-detection patterns.
 > Written by Yasaka Hanini.
 
-## Books
+## Books & Free Sample
 
-- [Python Browser Automation Cookbook](https://versatilesparks.qzz.io/books/cookbook/): 30 practical nodriver recipes.
-- [Browser Automation Playbook](https://versatilesparks.qzz.io/books/playbook/): 58 recipes and 5 case studies on production browser automation.
-- [Free Sample PDF: Fixing Chrome Proxy Auth in nodriver](https://haniniverse74.gumroad.com/l/nodriver-free-sample): A free 4-page sample on fixing proxy authentication in Chrome and nodriver.
+- [Python Browser Automation Cookbook](https://versatilesparks.qzz.io/books/cookbook/): 66 pages, 30 practical nodriver recipes ($29 Gumroad / $79 team, $9.99 Kindle, $24.99 paperback).
+- [Browser Automation Playbook](https://versatilesparks.qzz.io/books/playbook/): 395 pages, 58 recipes and 5 case studies on production browser automation ($59 Gumroad / $149 team, $9.99 Kindle).
+- [nodriver Error Decoder](https://www.amazon.com/dp/B0H9VP6VHY): Companion error-reference guide ($2.99 Kindle preorder, releases 19 Jan 2027).
+- [Book Bundle on Gumroad](https://haniniverse74.gumroad.com/l/nodriver-bundle): Cookbook + Playbook together.
+- [Free Sample PDF: Fixing Chrome Proxy Auth in nodriver](https://haniniverse74.gumroad.com/l/nodriver-free-sample): Free 4-page sample on fixing ERR_NO_SUPPORTED_PROXIES in Chrome and nodriver.
+
+## Free Tools & Interactive Diagnostics
+
+- [selenium-to-nodriver on PyPI](https://pypi.org/project/selenium-to-nodriver/): Free CLI migration helper (`pip install selenium-to-nodriver`) for converting Selenium Python scripts to async nodriver.
+- [Scraper Detection Benchmark](https://versatilesparks.qzz.io/benchmark/): Headful and headless test results for 5 Python browser automation tools against 6 bot-detection pages.
+- [Tool Comparisons](https://versatilesparks.qzz.io/compare/): nodriver vs Playwright stealth, undetected-chromedriver alternatives, Selenium alternatives, and puppeteer-extra-stealth in Python.
+- [Scraper Health Check](https://versatilesparks.qzz.io/health-check/): Interactive diagnostic for blocked or failing Python scrapers.
+- [nodriver Skills Check](https://versatilesparks.qzz.io/quiz/): Quick quiz on CDP, profiles, proxies, and async browser automation.
 
 ## Key Guides & Concepts
 

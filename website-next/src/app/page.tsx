@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { ExternalLink, Bookmark } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 import rawDb from "../db/knowledge-base.json";
 import type { KnowledgeBase } from "../types/knowledge";
@@ -297,20 +298,94 @@ export default function Home() {
               </p>
             </div>
 
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: [{"q":"What is nodriver and how does it compare to Selenium and Playwright in Python?","a":"nodriver is an asynchronous Python library that drives Chrome directly over the Chrome DevTools Protocol (CDP) without a WebDriver binary. Unlike Selenium or default Playwright, it does not set navigator.webdriver by default, making it a practical choice for Python web scraping and browser automation on modern Chrome."},{"q":"Is nodriver an alternative to undetected-chromedriver?","a":"Yes. nodriver is the async successor from the same author as undetected-chromedriver, which had its last PyPI release in February 2024. It works with current Chrome builds for ethical testing, monitoring, and authorized data collection on sites with strict bot checks."},{"q":"How do I migrate a Selenium Python script to nodriver?","a":"Run pip install selenium-to-nodriver and point the CLI at your existing Selenium file. It flags Selenium calls that need async nodriver equivalents and prints a migration report."},{"q":"Should I start with the Cookbook or the Playbook?","a":"Start with the free 4-page proxy-auth sample PDF to test the style. Pick the Python Browser Automation Cookbook (30 recipes, $29 on Gumroad or $9.99 on Kindle) for day-to-day scripts, or the Browser Automation Playbook (58 recipes and 5 case studies, $59 on Gumroad or $9.99 on Kindle) for browser pools, proxies, and crash recovery. The Error Decoder is also available for $2.99 Kindle preorder ahead of its 19 Jan release."}].map((f: { q: string; a: string }) => ({
+                    "@type": "Question",
+                    name: f.q,
+                    acceptedAnswer: { "@type": "Answer", text: f.a },
+                  })),
+                }),
+              }}
+            />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
               {db.books.map((book) => (
-                <div key={book.id} onClick={() => handleSelectBook(book.id)} className="p-6 border border-[#242424] bg-[#111111] rounded-lg cursor-pointer hover:border-[#8a8a8a] transition-all flex flex-col justify-between">
+                <Link
+                  key={book.id}
+                  href={`/books/${book.id}/`}
+                  data-cta-type={`home_book_${book.id}`}
+                  data-source-page="/"
+                  className="p-6 border border-[#242424] bg-[#111111] rounded-lg cursor-pointer hover:border-[#8a8a8a] transition-all flex flex-col justify-between"
+                >
                   <div>
                     <span className="text-[10px] font-mono text-[#8a8a8a] uppercase tracking-widest">Publication</span>
-                    <h3 className="text-md font-bold text-[#f5f2eb] mt-1">{book.title}</h3>
+                    <h2 className="text-md font-bold text-[#f5f2eb] mt-1">{book.title}</h2>
                     <p className="text-xs text-[#8a8a8a] mt-2 font-sans">{book.subtitle}</p>
                   </div>
-                  <span className="text-xs font-semibold text-[#f5f2eb] underline mt-6 block">Explore coverage &rarr;</span>
-                </div>
+                  <span className="text-xs font-semibold text-[#f5f2eb] underline mt-6 block">Read book details &rarr;</span>
+                </Link>
               ))}
             </div>
 
+            <div className="p-5 border border-[#242424] bg-[#111111] rounded-lg mb-8 flex flex-col gap-3">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <span className="text-[10px] font-mono text-[#8a8a8a] uppercase tracking-widest">Start Free</span>
+                  <h2 className="text-sm font-bold text-[#f5f2eb] mt-0.5">Free 4-Page Proxy Fix Sample &amp; Selenium Migration CLI</h2>
+                  <p className="text-xs text-[#8a8a8a] mt-1">
+                    Moving from Selenium? Run <code className="font-mono text-[#f2f2f2]">pip install selenium-to-nodriver</code>, or download the free 4-page PDF fixing Chrome proxy authentication.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 shrink-0">
+                  <a
+                    href="https://haniniverse74.gumroad.com/l/nodriver-free-sample?utm_source=home"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta-type="free_sample"
+                    data-source-page="/"
+                    className="px-4 py-2 text-xs font-semibold rounded bg-[#f5f2eb] text-[#090909] hover:bg-[#e2dfd7] transition-all"
+                  >
+                    Free 4-Page Sample &rarr;
+                  </a>
+                  <a
+                    href="https://pypi.org/project/selenium-to-nodriver/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta-type="pypi_cli"
+                    data-source-page="/"
+                    className="px-3 py-2 text-xs font-mono rounded border border-[#242424] bg-[#161616] text-[#f2f2f2] hover:border-[#8a8a8a] transition-all"
+                  >
+                    PyPI CLI
+                  </a>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 pt-2 border-t border-[#242424] text-xs text-[#8a8a8a]">
+                <Link href="/compare/" className="hover:text-[#f2f2f2] underline">Tool Comparisons</Link>
+                <Link href="/benchmark/" className="hover:text-[#f2f2f2] underline">Detection Benchmark</Link>
+                <Link href="/health-check/" className="hover:text-[#f2f2f2] underline">Scraper Health Check</Link>
+                <Link href="/quiz/" className="hover:text-[#f2f2f2] underline">nodriver Skills Check</Link>
+                <Link href="/blog/" className="hover:text-[#f2f2f2] underline">Articles</Link>
+              </div>
+            </div>
+
             <Navigator db={db} onSelectConcept={handleSelectConcept} />
+
+            <section className="mt-10 border-t border-[#242424] pt-8">
+              <span className="text-[10px] font-mono text-[#8a8a8a] uppercase tracking-widest">Quick Answers</span>
+              <h2 className="text-lg font-bold text-[#f5f2eb] mt-1 mb-4">Python Browser Automation FAQ</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[{"q":"What is nodriver and how does it compare to Selenium and Playwright in Python?","a":"nodriver is an asynchronous Python library that drives Chrome directly over the Chrome DevTools Protocol (CDP) without a WebDriver binary. Unlike Selenium or default Playwright, it does not set navigator.webdriver by default, making it a practical choice for Python web scraping and browser automation on modern Chrome."},{"q":"Is nodriver an alternative to undetected-chromedriver?","a":"Yes. nodriver is the async successor from the same author as undetected-chromedriver, which had its last PyPI release in February 2024. It works with current Chrome builds for ethical testing, monitoring, and authorized data collection on sites with strict bot checks."},{"q":"How do I migrate a Selenium Python script to nodriver?","a":"Run pip install selenium-to-nodriver and point the CLI at your existing Selenium file. It flags Selenium calls that need async nodriver equivalents and prints a migration report."},{"q":"Should I start with the Cookbook or the Playbook?","a":"Start with the free 4-page proxy-auth sample PDF to test the style. Pick the Python Browser Automation Cookbook (30 recipes, $29 on Gumroad or $9.99 on Kindle) for day-to-day scripts, or the Browser Automation Playbook (58 recipes and 5 case studies, $59 on Gumroad or $9.99 on Kindle) for browser pools, proxies, and crash recovery. The Error Decoder is also available for $2.99 Kindle preorder ahead of its 19 Jan release."}].map((item) => (
+                  <div key={item.q} className="p-4 border border-[#242424] bg-[#111111] rounded">
+                    <h3 className="text-xs font-bold text-[#f5f2eb]">{item.q}</h3>
+                    <p className="text-xs text-[#8a8a8a] mt-2 leading-relaxed">{item.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
           </div>
         )}
       </div>

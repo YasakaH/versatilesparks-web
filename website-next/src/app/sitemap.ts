@@ -50,6 +50,7 @@ function sitemapEntries(): MetadataRoute.Sitemap {
         ...bookEntries,
         ...conceptEntries,
         ...recipeEntries,
+        { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
         ...articleEntries,
         { url: `${SITE_URL}/quiz`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
         { url: `${SITE_URL}/health-check`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7 },
